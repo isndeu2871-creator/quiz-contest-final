@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { getCurrentProfile } from "@/lib/auth/profile";
+import { blocked, type ContestFormState } from "@/lib/contest-form-state";
 import { contestLengthError, parseKstInput } from "@/lib/kst";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -20,14 +21,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
 // setter_id 는 양식에서 받지 않는다. 반드시 로그인한 사람의 id 를 쓴다.
 // 양식에서 받으면 남의 이름으로 대회를 열 수 있다.
 
-export type ContestFormState = { result: string };
-
-export const emptyContestFormState: ContestFormState = { result: "" };
-
-function blocked(why: string): ContestFormState {
-  // 공고 2.6.8항: result 의 첫 낱말은 「제출」·「지각」·「막힘」·「실패」 중 하나다.
-  return { result: `막힘 — ${why}` };
-}
+// 이 파일은 "use server" 다. 그러므로 async 함수 말고는 아무것도 내보내지 않는다.
+// 타입·초깃값·blocked() 는 lib/contest-form-state.ts 에 있다.
+// 여기에 상수를 내보냈다가 제출이 HTTP 500 으로 깨진 적이 있다 (커밋 e07d765).
 
 export async function createContest(
   _prev: ContestFormState,

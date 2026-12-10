@@ -2,10 +2,8 @@
 
 import { useActionState } from "react";
 
-import {
-  createContest,
-  emptyContestFormState,
-} from "@/app/actions/contests";
+import { createContest } from "@/app/actions/contests";
+import { emptyContestFormState } from "@/lib/contest-form-state";
 
 // 대회 개최 칸 (공고 2.6.3항).
 //   contest-title / contest-starts / contest-ends / contest-save
