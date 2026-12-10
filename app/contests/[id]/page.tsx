@@ -1,9 +1,11 @@
 // 대회 화면 (contest-link 가 가리키는 곳).
 //
 // 공고 2.6.1항: 문항 넣기 칸, 승인 단추, 응시 시작 단추를 이 화면에 둔다.
-//   → 문항 넣기 칸과 승인 단추는 넣었다. 응시 시작 단추는 아직 없다.
 // 공고 2.6.1항: 외부인도 첫 화면의 대회 목록에서 이 화면을 거쳐 순위표로 갈 수 있어야 한다.
-//   → 순위표(leaderboard-link)는 아직 만들지 않았다.
+//   → 순위표는 따로 화면을 두고, 이 화면에 leaderboard-link 를 둔다 (공고 2.6.8항).
+//     링크는 로그인 여부와 상관없이 늘 보인다. 외부인도 눌러 들어갈 수 있다.
+//   → 내 답안도 따로 화면을 두고, 이 화면에 my-answers-link 를 둔다 (공고 2.6.7항).
+//     이 링크는 자기 답안이 있는 응시자에게만 보인다.
 //
 // 누가 무엇을 보는가 (공고 2.3절)
 //   - 외부인·응시자: 대회 이름과 시각만. 문항·정답·초안은 내려보내지 않는다.
@@ -131,6 +133,27 @@ export default async function ContestPage({
         <dt className="text-black/60 dark:text-white/60">종료 시각</dt>
         <dd>{formatKst(data.ends_at)}</dd>
       </dl>
+
+      {/* 순위표 링크 — 외부인도 볼 수 있어야 한다 (공고 2.6.8항, 2.3절 4번).
+          내 답안 링크 — 제출한 응시자에게만 (공고 2.6.7항, 2.3절 3번). */}
+      <nav className="mt-4 flex flex-wrap gap-4 text-sm">
+        <Link
+          href={`/contests/${data.id}/leaderboard`}
+          data-testid="leaderboard-link"
+          className="underline underline-offset-2"
+        >
+          순위표 보기
+        </Link>
+        {isPlayer && myAttempt?.submitted_at ? (
+          <Link
+            href={`/contests/${data.id}/my-answers`}
+            data-testid="my-answers-link"
+            className="underline underline-offset-2"
+          >
+            내 답안 보기
+          </Link>
+        ) : null}
+      </nav>
 
       {isPlayer ? (
         <PlayerPanel

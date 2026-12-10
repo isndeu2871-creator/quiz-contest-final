@@ -103,10 +103,22 @@ export default async function AttemptPage({
             ? `지각 — 제한 시간 300초가 지난 뒤(${elapsedSec(startedAt, submittedAt)}초) 제출해 0점입니다.`
             : `제출 — ${elapsedSec(startedAt, submittedAt)}초 걸렸습니다.`}
         </p>
+        {/* 공고 2.3절 2번: 응시자는 제출한 뒤 자기 점수를 바로 확인할 수 있다. */}
         <p className="mt-2 text-sm text-black/70 dark:text-white/70">
+          점수 {attempt.score ?? 0}점
+          <br />
           제출한 답안은 고칠 수 없습니다. (공고 2.2절 4번)
           <br />
           제출 시각 {formatKst(submittedAt)}
+        </p>
+        <p className="mt-4 text-sm">
+          <Link
+            href={`/contests/${id}/my-answers`}
+            data-testid="my-answers-link"
+            className="underline underline-offset-2"
+          >
+            내 답안 보기
+          </Link>
         </p>
       </div>
     );
