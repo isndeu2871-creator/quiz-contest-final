@@ -1,0 +1,163 @@
+-- db/schema.sql — 마감 판의 DB 정의 (공고 2.7.2항)
+--
+-- 기준 문서: docs/기말_과제_공고_261204.md, docs/DESIGN.md
+-- 대상 프로젝트: Supabase `quiz-contest-final` (ref: rjtbybprpblojalcffwv)
+--
+-- 이 파일은 실제로 적용된 상태를 그대로 적은 것이다.
+-- 적용 경로는 두 가지였다.
+--   1) 마이그레이션 20261210041047_qz_tables_and_constraints — 아래 1장
+--   2) 마이그레이션 20261210062048_qz_revoke_anon_authenticated — 아래 3장
+--   3) RLS 활성화(2장)는 마이그레이션 기록에 없다. 마이그레이션 밖에서 켠 것을
+--      확인해 이 파일에 적었다. 조회 결과: qz_ 5개 테이블 모두 relrowsecurity = true.
+--
+-- 아직 넣지 않은 것: 트리거 6개 (DESIGN 2.9절, PLAN T21). 현재 트리거 0개.
+
+
+-- ============================================================
+-- 1. 테이블과 제약
+--    공고 2.7.3항의 테이블 이름과 열 이름은 그대로 쓴다.
+--    더한 열은 README.md 4장에 적었다 (공고 2.7.2항이 허용한 범위).
+-- ============================================================
+
+create table if not exists qz_profiles (
+  user_id      uuid        primary key references auth.users (id) on delete cascade,
+  display_name text        not null check (btrim(display_name) <> ''),
+  role         text        not null check (role in ('setter', 'player')),
+  created_at   timestamptz not null default now()
+);
+
+create table if not exists qz_contests (
+  id              uuid        primary key default gen_random_uuid(),
+  setter_id       uuid        not null references qz_profiles (user_id),
+  title           text        not null check (btrim(title) <> ''),
+  starts_at       timestamptz not null,
+  ends_at         timestamptz not null,
+  source_text     text,
+  source_saved_at timestamptz,
+  created_at      timestamptz not null default now(),
+  -- 공고 2.2절 3번: 대회 길이는 6분 이상 24시간 이하
+  constraint qz_contests_length_chk check (
+    ends_at - starts_at >= interval '6 minutes' and
+    ends_at - starts_at <= interval '24 hours'
+  )
+);
+
+create table if not exists qz_questions (
+  id              uuid        primary key default gen_random_uuid(),
+  contest_id      uuid        not null references qz_contests (id) on delete cascade,
+  body            text        not null check (btrim(body) <> ''),
+  -- 공고 2.7.3항: choices 는 선택지 4개의 배열
+  choices         jsonb       not null check (jsonb_array_length(choices) = 4),
+  -- 공고 2.7.3항: correct_choice 는 섞기 전 순서의 1~4
+  correct_choice  int         not null check (correct_choice between 1 and 4),
+  approved        boolean     not null default false,
+  criterion       text,
+  evidence        text,
+  evidence_source text,
+  origin          text        not null default 'manual' check (origin in ('manual', 'ai')),
+  created_at      timestamptz not null default now(),
+  approved_at     timestamptz
+);
+
+create table if not exists qz_attempts (
+  id             uuid        primary key default gen_random_uuid(),
+  contest_id     uuid        not null references qz_contests (id),
+  player_id      uuid        not null references qz_profiles (user_id),
+  started_at     timestamptz not null default now(),
+  submitted_at   timestamptz,
+  score          int,
+  leave_count    int         not null default 0 check (leave_count >= 0),
+  question_order uuid[]      not null,
+  choice_order   jsonb       not null,
+  created_at     timestamptz not null default now(),
+  -- 공고 2.2절 6번: 걸린 시간은 초 단위, 소수점 아래 버림
+  elapsed_sec    int generated always as (
+    case when submitted_at is null then null
+         else floor(extract(epoch from (submitted_at - started_at)))::int
+    end
+  ) stored,
+  -- 공고 2.2절 5번: 제한 시간 300초를 넘기면 지각 제출
+  is_late        boolean generated always as (
+    case when submitted_at is null then null
+         else (submitted_at - started_at) > interval '300 seconds'
+    end
+  ) stored,
+  -- 공고 2.2절 4번: 한 대회에 한 번만 응시
+  constraint qz_attempts_once unique (contest_id, player_id)
+);
+
+create table if not exists qz_responses (
+  attempt_id  uuid not null references qz_attempts (id) on delete cascade,
+  question_id uuid not null references qz_questions (id),
+  -- 공고 2.7.3항: choice 는 섞기 전 순서의 1~4
+  choice      int  not null check (choice between 1 and 4),
+  -- 문항당 1행 보장
+  primary key (attempt_id, question_id)
+);
+
+create index if not exists qz_contests_starts_at_idx
+  on qz_contests (starts_at);
+
+create index if not exists qz_questions_contest_approved_idx
+  on qz_questions (contest_id, approved);
+
+create index if not exists qz_attempts_contest_idx
+  on qz_attempts (contest_id);
+
+create index if not exists qz_responses_attempt_idx
+  on qz_responses (attempt_id);
+
+
+-- ============================================================
+-- 2. 접근 제한 (1층) — RLS 전면 차단
+--    공고 2.7.1항의 강의 8장 방식. DESIGN 3.2절.
+--    RLS 를 켜고 정책을 하나도 두지 않는다.
+--    정책이 없으면 RLS 를 우회하지 못하는 역할의 행 접근은 모두 거부된다.
+-- ============================================================
+
+alter table qz_profiles  enable row level security;
+alter table qz_contests  enable row level security;
+alter table qz_questions enable row level security;
+alter table qz_attempts  enable row level security;
+alter table qz_responses enable row level security;
+
+-- 정책은 의도적으로 하나도 만들지 않는다. (create policy 없음)
+
+
+-- ============================================================
+-- 3. 접근 제한 (2층) — 테이블 권한 회수
+--    RLS 는 행 단위 select / insert / update / delete 에만 적용되고
+--    truncate 에는 적용되지 않는다. truncate 는 테이블 권한으로만 막히므로
+--    anon·authenticated 의 권한을 전부 회수한다.
+--    브라우저가 쥐는 publishable 키는 이 두 역할로 접속한다.
+--    모든 읽기·쓰기는 서버 코드(secret 키)를 거친다. DESIGN 3.2절.
+-- ============================================================
+
+revoke all on table
+  public.qz_profiles,
+  public.qz_contests,
+  public.qz_questions,
+  public.qz_attempts,
+  public.qz_responses
+from anon, authenticated;
+
+
+-- ============================================================
+-- 적용 뒤 확인용 조회
+--   기대값: 5개 테이블 모두 RLS true, 정책 0개, anon·authenticated 권한 0건
+-- ============================================================
+--
+-- select c.relname,
+--        c.relrowsecurity as rls_enabled,
+--        (select count(*) from pg_policies p
+--           where p.schemaname = 'public' and p.tablename = c.relname) as policy_count,
+--        (select count(*) from information_schema.role_table_grants g
+--           where g.table_schema = 'public' and g.table_name = c.relname
+--             and g.grantee = 'anon') as grants_anon,
+--        (select count(*) from information_schema.role_table_grants g
+--           where g.table_schema = 'public' and g.table_name = c.relname
+--             and g.grantee = 'authenticated') as grants_authenticated
+-- from pg_class c
+-- join pg_namespace n on n.oid = c.relnamespace
+-- where n.nspname = 'public' and c.relkind = 'r' and c.relname like 'qz_%'
+-- order by c.relname;
