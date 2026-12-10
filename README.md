@@ -133,7 +133,7 @@
 | ④ | 내 답안과 점수를 확인함 | **동작함** (배포 앱에서 확인) |
 | ⑤ | 순위표를 확인함 | **동작함** (배포 앱에서 확인) |
 | ⑥ | 외부인이 순위표를 확인함 | **동작함** (배포 앱에서 확인) |
-| ⑦ | 깃허브 로그인 단추 | 아직 없음 (OAuth 앱 설정 필요) |
+| ⑦ | 깃허브 로그인 단추 | 단추는 **동작함**, 깃허브·Supabase 설정 대기 |
 | ⑧ | AI 초안 단추 | 아직 없음 (OpenRouter 키 필요) |
 
 그 밖에 아직 하지 않은 것
@@ -259,6 +259,54 @@
   로그인한 사람의 `player_id`로만 골라 읽으므로 구조상 남의 답안이 나올 수 없지만,
   **다른 응시자 계정으로 실제로 열어 본 것은 아직 없다.** (코드를 읽어 판단한 것이다)
 - `docs/TEST-PLAN.md`의 시험 105건 가운데 아직 하지 않은 것들.
+
+### ⑦(깃허브 로그인)에서 확인한 것
+
+배포 앱(`e04c974`)에서 `login-github`를 실제로 눌러 본 결과다.
+
+- `/login` 화면에 `login-email`·`login-password`·`login-submit`·`login-github`가
+  **각각 1개씩** 있다. (공고 2.6.2항)
+- 단추를 누르니 Supabase 인증 주소로 **이동했다.** (공고 2.6.2항)
+
+  ```
+  https://esjcxvlnqgidgvpufadg.supabase.co/auth/v1/authorize
+    ?provider=github
+    &redirect_to=https%3A%2F%2Fquiz-contest-final-ten.vercel.app%2Fauth%2Fcallback
+    &code_challenge=…&code_challenge_method=s256
+  ```
+
+- `redirect_to`가 **고정 배포 주소**(`quiz-contest-final-ten.vercel.app`)다.
+  배포마다 달라지는 `VERCEL_URL`이 아니다. (공고 2.6.2항 「이 앱의 배포 주소로 복귀」)
+- 거기서 Supabase가 HTTP 400 을 주었다.
+
+  ```json
+  {"code":400,"error_code":"validation_failed",
+   "msg":"Unsupported provider: provider is not enabled"}
+  ```
+
+  **앱 문제가 아니다.** 깃허브 OAuth 앱과 Supabase 쪽 공급자 설정이 아직 안 되어 있다.
+  설정은 대시보드에서 사람이 해야 하고 코드로 할 수 없다.
+
+#### 설정해야 할 것
+
+1. 깃허브 → Settings → Developer settings → OAuth Apps → New OAuth App
+   - Homepage URL: `https://quiz-contest-final-ten.vercel.app`
+   - Authorization callback URL:
+     `https://esjcxvlnqgidgvpufadg.supabase.co/auth/v1/callback`
+   - Client ID 와 Client secret 을 받는다
+2. Supabase → Authentication → Sign In / Providers → GitHub
+   - 켜고 Client ID·Client secret 을 넣는다
+3. Supabase → Authentication → URL Configuration
+   - Site URL: `https://quiz-contest-final-ten.vercel.app`
+   - Redirect URLs 에 `https://quiz-contest-final-ten.vercel.app/**` 를 더한다
+
+Client secret 은 저장소에도 대화에도 넣지 않는다. Supabase 대시보드에만 넣는다.
+(공고 3.2절 3번)
+
+#### 아직 확인하지 않은 것
+
+- 설정 뒤에 깃허브 인증 화면까지 가서 돌아오는 것
+- 역할 정하기 화면(`/role`)을 눌러 보는 것
 
 ### 배포가 한 번 건너뛰어진 일
 
