@@ -167,6 +167,89 @@ to service_role;
 
 
 -- ============================================================
+-- 5. 시작 시각이 지난 뒤의 변경 차단 (트리거)
+--
+-- 공고 2.2절 3번
+--   「대회의 시작 시각이 지나면 출제자도 그 대회의 문항, 정답, 시작 시각,
+--     종료 시각을 고칠 수 없으며, 문항을 추가하거나, 삭제하거나, 승인하거나,
+--     승인을 취소할 수도 없음」
+--
+-- 서버 코드(lib/auth/contest-guard.ts)가 이미 막지만, 화면·서버에서 끝내지
+-- 않고 DB 에서도 막는다 (공고 2.4절, 3.1.1항 허점 점검).
+-- 시각 판정은 DB 서버 시각 now() 로 한다. 브라우저 시각은 쓰지 않는다.
+--
+-- 적용한 마이그레이션: qz_lock_after_start
+--
+-- 실제로 돌려 확인한 것
+--   시작 뒤 문항 추가        → 막힘
+--   시작 뒤 종료 시각 변경   → 막힘
+--   시작 뒤 자료(source_text) 변경 → 통과 (시각이 아니므로 막지 않음)
+--   대회 삭제                → 성공 (cascade 가 트리거에 막히지 않음)
+--   시작 전 문항 추가        → 성공 (막지 않아야 맞음)
+-- ============================================================
+
+create or replace function qz_block_question_edit_after_start()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_contest_id uuid;
+  v_starts_at  timestamptz;
+begin
+  if tg_op = 'DELETE' then
+    v_contest_id := old.contest_id;
+  else
+    v_contest_id := new.contest_id;
+  end if;
+
+  select starts_at into v_starts_at from qz_contests where id = v_contest_id;
+
+  -- 대회가 이미 지워졌으면(cascade) v_starts_at 이 null 이다. 그때는 막지 않는다.
+  if v_starts_at is not null and now() >= v_starts_at then
+    raise exception
+      '공고 2.2절 3번: 시작 시각이 지난 대회의 문항은 추가·수정·삭제·승인할 수 없습니다.'
+      using errcode = 'check_violation';
+  end if;
+
+  if tg_op = 'DELETE' then
+    return old;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists qz_questions_lock_after_start on qz_questions;
+create trigger qz_questions_lock_after_start
+  before insert or update or delete on qz_questions
+  for each row execute function qz_block_question_edit_after_start();
+
+create or replace function qz_block_contest_time_change_after_start()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if now() >= old.starts_at
+     and (new.starts_at is distinct from old.starts_at
+          or new.ends_at is distinct from old.ends_at) then
+    raise exception
+      '공고 2.2절 3번: 시작 시각이 지난 대회의 시작·종료 시각은 고칠 수 없습니다.'
+      using errcode = 'check_violation';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists qz_contests_lock_times_after_start on qz_contests;
+create trigger qz_contests_lock_times_after_start
+  before update on qz_contests
+  for each row execute function qz_block_contest_time_change_after_start();
+
+
+-- ============================================================
 -- 적용 뒤 확인용 조회
 --   기대값: 5개 테이블 모두 RLS true, 정책 0개, anon·authenticated 권한 0건
 -- ============================================================

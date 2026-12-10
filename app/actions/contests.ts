@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { getCurrentProfile } from "@/lib/auth/profile";
-import { blocked, type ContestFormState } from "@/lib/contest-form-state";
+import { blocked, type FormState } from "@/lib/form-state";
 import { contestLengthError, parseKstInput } from "@/lib/kst";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -22,13 +22,13 @@ import { createAdminClient } from "@/lib/supabase/admin";
 // 양식에서 받으면 남의 이름으로 대회를 열 수 있다.
 
 // 이 파일은 "use server" 다. 그러므로 async 함수 말고는 아무것도 내보내지 않는다.
-// 타입·초깃값·blocked() 는 lib/contest-form-state.ts 에 있다.
+// 타입·초깃값·blocked() 는 lib/form-state.ts 에 있다.
 // 여기에 상수를 내보냈다가 제출이 HTTP 500 으로 깨진 적이 있다 (커밋 e07d765).
 
 export async function createContest(
-  _prev: ContestFormState,
+  _prev: FormState,
   formData: FormData,
-): Promise<ContestFormState> {
+): Promise<FormState> {
   const { userId, profile } = await getCurrentProfile();
 
   if (!userId) return blocked("로그인해야 대회를 개최할 수 있습니다.");
