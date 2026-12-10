@@ -143,6 +143,25 @@ from anon, authenticated;
 
 
 -- ============================================================
+-- 4. 서버 경로만 열기 — service_role 에 읽기·쓰기 부여
+--    secret 키로 보낸 요청은 service_role 로 실행된다.
+--    이 스키마의 기본 권한이 service_role 에게 Dxtm(truncate·references·
+--    trigger·maintain)만 주어서, 테이블을 만든 직후에는 service_role 도
+--    select 조차 하지 못한다. 실제로 secret 키 요청이 HTTP 403(42501)으로
+--    거부되는 것을 확인하고 아래를 더했다.
+--    truncate 는 앱이 쓸 일이 없으므로 주지 않는다.
+-- ============================================================
+
+grant select, insert, update, delete on table
+  public.qz_profiles,
+  public.qz_contests,
+  public.qz_questions,
+  public.qz_attempts,
+  public.qz_responses
+to service_role;
+
+
+-- ============================================================
 -- 적용 뒤 확인용 조회
 --   기대값: 5개 테이블 모두 RLS true, 정책 0개, anon·authenticated 권한 0건
 -- ============================================================
