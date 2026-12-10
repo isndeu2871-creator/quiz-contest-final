@@ -8,8 +8,17 @@
 // 제출자 학번 끝 4자리와 이름 (공고 2.6.9항의 예: 「3017 홍길동」)
 const SUBMITTER = "1972 임유주";
 
-// NEXT_PUBLIC_ 값은 빌드 때 박히므로 process.env 를 통째로 훑지 않고 직접 적는다.
-const COMMIT_SHA = process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA ?? "";
+// 공고 2.6.9항이 정한 값은 NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA 이므로 이것을 먼저 쓴다.
+//
+// 다만 이 변수는 Vercel 의 "Automatically expose System Environment Variables"
+// 가 켜져 있을 때만 생긴다. 꺼져 있으면 배포 앱의 build-sha 가 비어 버린다.
+// 이 파일은 서버 컴포넌트에서만 쓰이므로(클라이언트 컴포넌트가 아니다),
+// Vercel 이 항상 넣어 주는 서버 전용 VERCEL_GIT_COMMIT_SHA 를 대비책으로 둔다.
+// 둘 다 없을 때만 local 로 표시한다 — 로컬 개발 중이라는 뜻이다.
+const COMMIT_SHA =
+  process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA ??
+  process.env.VERCEL_GIT_COMMIT_SHA ??
+  "";
 
 export default function SiteFooter() {
   const buildSha = COMMIT_SHA.slice(0, 7) || "local";
