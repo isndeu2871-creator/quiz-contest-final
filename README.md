@@ -10,11 +10,13 @@
 
 | | 주소 |
 |---|---|
-| 배포 앱 (Vercel Production) | *아직 배포하지 않았다 — 배포 뒤 채운다* |
+| 배포 앱 (Vercel Production) | https://quiz-contest-final-ten.vercel.app |
 | Supabase 프로젝트 | `quiz-contest-final` (ref `rjtbybprpblojalcffwv`, ap-northeast-2) — 만들었다. 앱은 아직 연결하지 않았다 |
 
-> **현재 상태 (2026-12-10).** 앱 코드는 한 줄도 없다. 이 저장소에는 공고와 단계별 문서, `.claude/` 설정, `db/schema.sql`이 있다.
-> DB는 테이블 5개와 접근 제한까지 만들었다(아래 4장·6장). 구현 계획은 `docs/PLAN.md`에 있다.
+> **현재 상태 (2026-12-10).** 배포는 되었고, DB와 채점용 계정 5개도 준비되었다.
+> 그러나 **공고 3.1.1항의 기본 기능 8가지 가운데 동작하는 것은 아직 없다.** 아래 6장을 보라.
+> 지금 배포 앱에 있는 것은 첫 화면, 로그인 화면, 그리고 화면 아래 표지 2개뿐이다.
+> 구현 계획은 `docs/PLAN.md`에 있다.
 
 ---
 
