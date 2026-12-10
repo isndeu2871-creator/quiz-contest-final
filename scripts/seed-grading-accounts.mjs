@@ -5,7 +5,9 @@
 // 읽는 값 (.env.local)
 //   NEXT_PUBLIC_SUPABASE_URL
 //   SUPABASE_SECRET_KEY
-//   GRADING_ACCOUNT_PASSWORD   11/27 e-class 쪽지로 받은 비밀번호
+//   GRADING_PW_SETTER1 / SETTER2 / PLAYER1 / PLAYER2 / PLAYER3
+//     11/27 e-class 쪽지로 받은 비밀번호를 계정별로 넣는다.
+//     5개가 모두 같은 비밀번호면 같은 값을 다섯 번 넣으면 된다.
 //
 // 비밀번호는 어디에도 출력하지 않는다.
 //
@@ -29,27 +31,31 @@ for (const line of readFileSync(".env.local", "utf8").split(/\r?\n/)) {
 
 const URL_ = env.NEXT_PUBLIC_SUPABASE_URL;
 const SECRET = env.SUPABASE_SECRET_KEY;
-const PASSWORD = env.GRADING_ACCOUNT_PASSWORD;
 
 if (!URL_ || !SECRET) {
   console.error("NEXT_PUBLIC_SUPABASE_URL 또는 SUPABASE_SECRET_KEY 가 비어 있다.");
   process.exit(1);
 }
-if (!PASSWORD || PASSWORD.includes("여기에_붙여넣기")) {
-  console.error(
-    "GRADING_ACCOUNT_PASSWORD 가 아직 채워지지 않았다. .env.local 을 확인하라.",
-  );
+
+// 공고 4.2절 1번의 표. 이메일과 표시 이름은 한 글자도 바꾸지 않는다.
+const ACCOUNTS = [
+  { email: "haewoong150+setter1@gmail.com", display_name: "출제자1", role: "setter", pwVar: "GRADING_PW_SETTER1" },
+  { email: "haewoong150+setter2@gmail.com", display_name: "출제자2", role: "setter", pwVar: "GRADING_PW_SETTER2" },
+  { email: "haewoong150+player1@gmail.com", display_name: "응시자1", role: "player", pwVar: "GRADING_PW_PLAYER1" },
+  { email: "haewoong150+player2@gmail.com", display_name: "응시자2", role: "player", pwVar: "GRADING_PW_PLAYER2" },
+  { email: "haewoong150+player3@gmail.com", display_name: "응시자3", role: "player", pwVar: "GRADING_PW_PLAYER3" },
+];
+
+// 비밀번호가 다 채워졌는지 먼저 본다. 값은 출력하지 않는다.
+const missing = ACCOUNTS.filter((a) => {
+  const v = env[a.pwVar];
+  return !v || v.includes("여기에_붙여넣기");
+});
+if (missing.length > 0) {
+  console.error("아직 채워지지 않은 비밀번호가 있다. .env.local 을 확인하라.");
+  for (const a of missing) console.error(`  ${a.pwVar}  (${a.display_name})`);
   process.exit(1);
 }
-
-// 공고 4.2절 1번의 표. 한 글자도 바꾸지 않는다.
-const ACCOUNTS = [
-  { email: "haewoong150+setter1@gmail.com", display_name: "출제자1", role: "setter" },
-  { email: "haewoong150+setter2@gmail.com", display_name: "출제자2", role: "setter" },
-  { email: "haewoong150+player1@gmail.com", display_name: "응시자1", role: "player" },
-  { email: "haewoong150+player2@gmail.com", display_name: "응시자2", role: "player" },
-  { email: "haewoong150+player3@gmail.com", display_name: "응시자3", role: "player" },
-];
 
 const admin = createClient(URL_, SECRET, {
   auth: { persistSession: false, autoRefreshToken: false },
@@ -70,12 +76,13 @@ async function findByEmail(email) {
 console.log("채점용 계정 5개를 만든다 (공고 4.2절 1번)\n");
 
 for (const acc of ACCOUNTS) {
+  const password = env[acc.pwVar];
   const existing = await findByEmail(acc.email);
   let userId;
 
   if (existing) {
     const { data, error } = await admin.auth.admin.updateUserById(existing.id, {
-      password: PASSWORD,
+      password,
       email_confirm: true,
     });
     if (error) {
@@ -87,7 +94,7 @@ for (const acc of ACCOUNTS) {
   } else {
     const { data, error } = await admin.auth.admin.createUser({
       email: acc.email,
-      password: PASSWORD,
+      password,
       email_confirm: true, // 가입 확인 메일 없이 바로 로그인 (공고 4.2절 1번)
     });
     if (error) {
