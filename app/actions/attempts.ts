@@ -199,8 +199,16 @@ export async function submitAnswers(
   if (error) return blocked(`제출하지 못했습니다. (${error.message})`);
   if (count === 0) return blocked("이미 제출했습니다. 답안은 고칠 수 없습니다.");
 
-  revalidatePath(`/contests/${contestId}`);
-  revalidatePath(`/contests/${contestId}/attempt`);
+  // 여기서 revalidatePath 를 부르지 않는다.
+  //
+  // 까닭: 부르면 서버 컴포넌트 나무가 다시 그려지면서 이 양식이 통째로
+  // 「제출함」 화면으로 바뀐다. 그 사이에 result 가 화면에서 잠깐 사라진다.
+  // 실제로 배포 앱에서 제출 5초 뒤에 세어 보니 result 가 0개였다가
+  // 조금 뒤에 1개가 되었다. 채점 프로그램이 그 틈에 읽으면 ③이 실패한다.
+  // (공고 3.1.1항 ③: 「응시하고 제출하면 result 에 「제출」이 나옴」)
+  //
+  // 부를 필요도 없다. 이 앱은 app/layout.tsx 에서 force-dynamic 이라
+  // 모든 화면이 요청마다 새로 그려진다. 대회 화면도 다음에 들어갈 때 최신이다.
 
   const sec = elapsedSec(startedAt, now);
 
