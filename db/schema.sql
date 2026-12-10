@@ -1,14 +1,19 @@
 -- db/schema.sql — 마감 판의 DB 정의 (공고 2.7.2항)
 --
 -- 기준 문서: docs/기말_과제_공고_261204.md, docs/DESIGN.md
--- 대상 프로젝트: Supabase `quiz-contest-final` (ref: rjtbybprpblojalcffwv)
+-- 대상 프로젝트: Supabase `quiz-contest-final` (ref: esjcxvlnqgidgvpufadg)
 --
 -- 이 파일은 실제로 적용된 상태를 그대로 적은 것이다.
--- 적용 경로는 두 가지였다.
---   1) 마이그레이션 20261210041047_qz_tables_and_constraints — 아래 1장
---   2) 마이그레이션 20261210062048_qz_revoke_anon_authenticated — 아래 3장
---   3) RLS 활성화(2장)는 마이그레이션 기록에 없다. 마이그레이션 밖에서 켠 것을
---      확인해 이 파일에 적었다. 조회 결과: qz_ 5개 테이블 모두 relrowsecurity = true.
+-- 처음 쓰던 프로젝트(ref: rjtbybprpblojalcffwv)를 지우고 새로 만들었으며,
+-- 새 프로젝트에는 이 파일 1~4장을 마이그레이션 qz_schema_full 로 한 번에
+-- 적용했다. 적용 뒤 조회한 값은 아래와 같다.
+--   - qz_ 테이블 5개, 모두 RLS 켜짐(relrowsecurity = true), 정책 0개
+--   - anon·authenticated 권한 0건
+--   - service_role 권한 7종
+--       4종은 아래 4장이 준 것: select, insert, update, delete
+--       3종은 이 스키마의 기본 권한에서 온 것: references, trigger, truncate
+--   - publishable 키로 5개 테이블 select → 전부 HTTP 401 (42501)
+--   - secret 키로 5개 테이블 select → 전부 HTTP 200, 0행
 --
 -- 아직 넣지 않은 것: 트리거 6개 (DESIGN 2.9절, PLAN T21). 현재 트리거 0개.
 
