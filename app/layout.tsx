@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SiteFooter from "./site-footer";
+import SiteHeader from "./site-header";
 
 // 모든 화면을 요청마다 서버에서 새로 만든다.
 // 빌드 때 미리 만들어 두면 정답 공개 시각이 지났는지, 보는 사람이 누구인지가
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
+        <SiteHeader />
         <main className="flex-1">{children}</main>
         {/*
           공고 2.6.9항: build-sha 와 submitter 는 화면 아래쪽에 두고,
