@@ -250,6 +250,127 @@ create trigger qz_contests_lock_times_after_start
 
 
 -- ============================================================
+-- 6. 역할 고정과 제출 뒤 변경 차단 (트리거)
+--
+-- 공고 2.1절: 역할은 처음 정한 뒤에는 바꿀 수 없어야 한다.
+-- 공고 2.2절 4번: 제출한 답안은 고칠 수 없다.
+-- 공고 2.3절 5번: 「누구도 남의 답안, 점수, 역할을 변경할 수 없고, 자기 것도 마찬가지임」
+--
+-- 응시의 started_at 은 제한 시간 판정의 기준이므로 제출 전이든 후든 못 바꾼다.
+-- 바꿀 수 있으면 제한 시간을 늘릴 수 있다.
+--
+-- 적용한 마이그레이션: qz_lock_after_submit_and_role
+--
+-- 실제로 돌려 확인한 것
+--   역할 바꾸기            → 막힘
+--   같은 대회 두 번째 응시 → 막힘 (unique 제약 qz_attempts_once)
+--   제출 전 답안 넣기      → 성공 (막지 않아야 맞음)
+--   제출 뒤 답안 고치기    → 막힘
+--   제출 뒤 점수 고치기    → 막힘
+--   시작 시각 조작         → 막힘
+--   제출 전 이탈 횟수 올리기 → 성공 (막지 않아야 맞음)
+-- ============================================================
+
+create or replace function qz_block_role_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.role is distinct from old.role then
+    raise exception '공고 2.1절: 역할은 한 번 정하면 바꿀 수 없습니다.'
+      using errcode = 'check_violation';
+  end if;
+  if new.user_id is distinct from old.user_id then
+    raise exception '사용자 id 는 바꿀 수 없습니다.'
+      using errcode = 'check_violation';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists qz_profiles_lock_role on qz_profiles;
+create trigger qz_profiles_lock_role
+  before update on qz_profiles
+  for each row execute function qz_block_role_change();
+
+create or replace function qz_block_attempt_change_after_submit()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.started_at is distinct from old.started_at
+     or new.player_id is distinct from old.player_id
+     or new.contest_id is distinct from old.contest_id then
+    raise exception '응시의 시작 시각·응시자·대회는 바꿀 수 없습니다.'
+      using errcode = 'check_violation';
+  end if;
+
+  if old.submitted_at is not null then
+    if new.submitted_at is distinct from old.submitted_at
+       or new.score is distinct from old.score
+       or new.question_order is distinct from old.question_order
+       or new.choice_order is distinct from old.choice_order then
+      raise exception '공고 2.3절 5번: 제출한 응시의 점수와 제출 시각은 바꿀 수 없습니다.'
+        using errcode = 'check_violation';
+    end if;
+  end if;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists qz_attempts_lock_after_submit on qz_attempts;
+create trigger qz_attempts_lock_after_submit
+  before update on qz_attempts
+  for each row execute function qz_block_attempt_change_after_submit();
+
+create or replace function qz_block_response_change_after_submit()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_attempt_id   uuid;
+  v_submitted_at timestamptz;
+  v_exists       boolean;
+begin
+  if tg_op = 'DELETE' then
+    v_attempt_id := old.attempt_id;
+  else
+    v_attempt_id := new.attempt_id;
+  end if;
+
+  select true, submitted_at into v_exists, v_submitted_at
+  from qz_attempts where id = v_attempt_id;
+
+  -- 응시가 이미 지워졌으면(cascade) 막지 않는다.
+  if v_exists is null then
+    if tg_op = 'DELETE' then return old; end if;
+    return new;
+  end if;
+
+  if v_submitted_at is not null then
+    raise exception '공고 2.2절 4번: 제출한 답안은 고칠 수 없습니다.'
+      using errcode = 'check_violation';
+  end if;
+
+  if tg_op = 'DELETE' then return old; end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists qz_responses_lock_after_submit on qz_responses;
+create trigger qz_responses_lock_after_submit
+  before insert or update or delete on qz_responses
+  for each row execute function qz_block_response_change_after_submit();
+
+
+-- ============================================================
 -- 적용 뒤 확인용 조회
 --   기대값: 5개 테이블 모두 RLS true, 정책 0개, anon·authenticated 권한 0건
 -- ============================================================

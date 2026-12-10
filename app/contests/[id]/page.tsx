@@ -15,6 +15,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import PlayerPanel from "./player-panel";
 import SetterPanel, { type Draft } from "./setter-panel";
 import { getCurrentProfile } from "@/lib/auth/profile";
 import { contestPhase, formatKst } from "@/lib/kst";
@@ -50,8 +51,51 @@ export default async function ContestPage({
   const phase = contestPhase(data.starts_at, data.ends_at, now);
 
   // 이 대회의 출제자 본인인가. 문항과 정답은 이때만 읽는다 (공고 2.3절 1번).
-  const { userId } = await getCurrentProfile();
+  const { userId, profile } = await getCurrentProfile();
   const isOwner = !!userId && userId === data.setter_id;
+  const isPlayer = profile?.role === "player";
+
+  // 응시자에게는 자기 응시만 알려 준다. 남의 응시는 내려보내지 않는다 (공고 2.3절 3번).
+  let myAttempt: { submitted_at: string | null } | null = null;
+  if (isPlayer && userId) {
+    const { data: a } = await admin
+      .from("qz_attempts")
+      .select("submitted_at")
+      .eq("contest_id", data.id)
+      .eq("player_id", userId)
+      .maybeSingle<{ submitted_at: string | null }>();
+    myAttempt = a ?? null;
+  }
+
+  // 출제자가 보는 응시 목록 (공고 2.6.1항, 2.2절 8번). 이메일은 넣지 않는다.
+  let attemptRows: {
+    id: string;
+    display_name: string;
+    leave_count: number;
+    submitted_at: string | null;
+  }[] = [];
+  if (isOwner) {
+    const { data: rows } = await admin
+      .from("qz_attempts")
+      .select("id, leave_count, submitted_at, player_id, qz_profiles(display_name)")
+      .eq("contest_id", data.id)
+      .order("started_at", { ascending: true })
+      .returns<
+        {
+          id: string;
+          leave_count: number;
+          submitted_at: string | null;
+          player_id: string;
+          qz_profiles: { display_name: string } | null;
+        }[]
+      >();
+    attemptRows = (rows ?? []).map((r) => ({
+      id: r.id,
+      display_name: r.qz_profiles?.display_name ?? "(이름 없음)",
+      leave_count: r.leave_count ?? 0,
+      submitted_at: r.submitted_at,
+    }));
+  }
 
   let drafts: Draft[] = [];
   let approvedQuestions: Draft[] = [];
@@ -88,6 +132,14 @@ export default async function ContestPage({
         <dd>{formatKst(data.ends_at)}</dd>
       </dl>
 
+      {isPlayer ? (
+        <PlayerPanel
+          contestId={data.id}
+          hasAttempt={!!myAttempt}
+          submitted={!!myAttempt?.submitted_at}
+        />
+      ) : null}
+
       {isOwner ? (
         <SetterPanel
           contestId={data.id}
@@ -96,6 +148,41 @@ export default async function ContestPage({
           approved={approvedQuestions}
           locked={phase !== "시작 전"}
         />
+      ) : null}
+
+      {/* 출제자가 보는 응시 목록 (공고 2.6.1항). 응시마다 leave-count 를 둔다.
+          출제자는 대회를 개최한 감독자이므로 이 횟수를 본다 (공고 2.2절 8번).
+          이름만 보이고 이메일은 넣지 않는다. */}
+      {isOwner ? (
+        <section className="mt-8 rounded-lg border border-black/15 p-4 dark:border-white/20">
+          <h2 className="text-lg font-semibold">응시 목록 ({attemptRows.length}명)</h2>
+          {attemptRows.length === 0 ? (
+            <p className="mt-2 text-sm text-black/70 dark:text-white/70">
+              아직 응시한 사람이 없습니다.
+            </p>
+          ) : (
+            <table className="mt-3 w-full text-sm">
+              <thead>
+                <tr className="text-left text-black/60 dark:text-white/60">
+                  <th className="py-1">이름</th>
+                  <th className="py-1">제출</th>
+                  <th className="py-1">화면 이탈</th>
+                </tr>
+              </thead>
+              <tbody>
+                {attemptRows.map((a) => (
+                  <tr key={a.id} className="border-t border-black/10 dark:border-white/15">
+                    <td className="py-1">{a.display_name}</td>
+                    <td className="py-1">{a.submitted_at ? "제출함" : "아직"}</td>
+                    <td className="py-1">
+                      <span data-testid="leave-count">{a.leave_count}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
       ) : null}
     </div>
   );
