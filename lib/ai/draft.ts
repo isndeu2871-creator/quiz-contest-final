@@ -51,15 +51,39 @@ export function buildPrompt(sourceText: string, howMany: number): string {
   ].join("\n");
 }
 
-/** 코드 울타리와 앞뒤 군더더기를 걷어내고 JSON 몸통만 남긴다. */
+/**
+ * 코드 울타리와 앞뒤 군더더기를 걷어내고 JSON 몸통만 남긴다.
+ *
+ * 객체 `{...}` 와 배열 `[...]` 을 모두 받는다.
+ * 처음에는 `{` 만 찾았는데, 모델이 `[{...}]` 로 답하면 첫 `{` 부터 마지막 `}`
+ * 까지를 잘라 내어 객체 하나로 읽어 버렸다. 그러면 초안이 0개가 된다.
+ * tests/ai-draft.test.mjs 의 「questions 없이 배열만 보내도 읽는다」가 잡았다.
+ * 고치기 전 판: 커밋 80ba9c4
+ */
 export function extractJson(reply: string): string | null {
   const t = String(reply ?? "").trim();
   if (!t) return null;
   const fenced = t.match(/```(?:json)?\s*([\s\S]*?)```/);
   const body = fenced ? fenced[1].trim() : t;
-  const start = body.indexOf("{");
-  const end = body.lastIndexOf("}");
-  if (start < 0 || end <= start) return null;
+
+  const obj = body.indexOf("{");
+  const arr = body.indexOf("[");
+
+  // 먼저 나오는 쪽을 몸통의 시작으로 본다.
+  let start: number;
+  let closer: string;
+  if (arr >= 0 && (obj < 0 || arr < obj)) {
+    start = arr;
+    closer = "]";
+  } else if (obj >= 0) {
+    start = obj;
+    closer = "}";
+  } else {
+    return null;
+  }
+
+  const end = body.lastIndexOf(closer);
+  if (end <= start) return null;
   return body.slice(start, end + 1);
 }
 
