@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 
 import {
+  aiDraft,
   approveQuestion,
   saveQuestion,
   saveSource,
@@ -65,11 +66,15 @@ export default function SetterPanel({
     approveQuestion,
     emptyFormState,
   );
+  // 공고 2.6.4항 ai-draft. 자료 양식과 같은 양식을 쓰되 formAction 으로 갈라진다.
+  // 그래야 source-save 를 누르지 않고 ai-draft 를 눌러도 방금 붙여 넣은 자료가
+  // 함께 올라간다 (공고 2.5절 1번: 「붙여 넣으면」).
+  const [aiState, aiAction, aiPending] = useActionState(aiDraft, emptyFormState);
 
   // 마지막으로 누른 양식. 그 양식의 result 하나만 보인다.
-  const [active, setActive] = useState<"source" | "question" | "approve" | null>(
-    null,
-  );
+  const [active, setActive] = useState<
+    "source" | "ai" | "question" | "approve" | null
+  >(null);
 
   function Result({ which, text }: { which: string; text: string }) {
     if (active !== which || !text) return null;
@@ -107,11 +112,7 @@ export default function SetterPanel({
         <p className="mt-1 text-xs text-black/60 dark:text-white/60">
           근거 문장은 이 자료에 그대로 들어 있어야 승인됩니다. (공고 2.5절 3번)
         </p>
-        <form
-          action={sourceAction}
-          onSubmit={() => setActive("source")}
-          className="mt-3 grid gap-2"
-        >
+        <form action={sourceAction} className="mt-3 grid gap-2">
           <input type="hidden" name="contestId" value={contestId} />
           <textarea
             data-testid="source-text"
@@ -120,17 +121,35 @@ export default function SetterPanel({
             defaultValue={sourceText ?? ""}
             className={box}
           />
-          <div>
+          <div className="flex flex-wrap items-center gap-2">
             <button
               data-testid="source-save"
               type="submit"
-              disabled={sourcePending}
+              onClick={() => setActive("source")}
+              disabled={sourcePending || aiPending}
               className={btn}
             >
               {sourcePending ? "저장 중…" : "자료 저장"}
             </button>
+            {/* 공고 2.6.4항 ai-draft: 누르면 source-text 의 자료로 초안을 만든다. */}
+            <button
+              data-testid="ai-draft"
+              type="submit"
+              formAction={aiAction}
+              onClick={() => setActive("ai")}
+              disabled={sourcePending || aiPending}
+              className={btn}
+            >
+              {aiPending ? "AI 초안 만드는 중…" : "AI 초안 만들기"}
+            </button>
           </div>
+          <p className="text-xs text-black/60 dark:text-white/60">
+            AI 초안이 실패하면 아래 「문항 넣기」 칸에 손으로 넣어 등록할 수 있습니다.
+            AI 가 만든 초안도 승인하려면 공고 2.5절 3번의 네 조건을 지켜야 합니다.
+            (공고 2.5절 2번)
+          </p>
           <Result which="source" text={sourceState.result} />
+          <Result which="ai" text={aiState.result} />
         </form>
       </section>
 

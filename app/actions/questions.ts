@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 
 import { approvalErrors } from "@/lib/approval";
 import { guardSetterEdit } from "@/lib/auth/contest-guard";
-import { blocked, type FormState } from "@/lib/form-state";
+import { requestDrafts } from "@/lib/ai/openrouter";
+import { blocked, failed, type FormState } from "@/lib/form-state";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 // 문항 넣기와 승인 (공고 3.1.1항 기본 기능 ②).
@@ -155,4 +156,77 @@ export async function approveQuestion(
 
   revalidatePath(`/contests/${guard.contest.id}`);
   return { result: "승인했습니다." };
+}
+
+/**
+ * AI 문항 초안 만들기 (공고 2.5절 1번, 2.6.4항 `ai-draft`, 3.1.1항 기본 기능 ⑧).
+ *
+ * 공고 2.6.4항: 「누르면 source-text 의 자료로 초안을 만듦.
+ *   실패하면 result 에 「실패」를 보여 주고, 손으로 넣는 칸을 안내함」
+ *
+ * 그래서 이 함수는 어떤 경우에도 예외를 던지지 않고 FormState 를 돌려준다.
+ * 실패하면 failed() 를 쓴다 — result 의 첫 낱말이 「실패」가 된다(공고 2.6.6항).
+ *
+ * 왜 blocked() 가 아니라 failed() 인가 —
+ * 「막힘」은 규칙이 금지한 동작을 막았다는 뜻이다(공고 2.4절). AI 호출이 안 된
+ * 것은 금지된 동작이 아니라 실패다. 다만 로그인·역할·시작 시각 때문에 막는
+ * 경우는 금지된 동작이므로 그대로 blocked() 를 쓴다.
+ *
+ * 만든 초안은 approved=false 로 넣는다. 공고 2.2절 2번에 따라 AI 가 만든
+ * 문항도 초안으로 시작하고, 승인은 공고 2.5절 3번의 네 조건을 통과해야 한다.
+ */
+export async function aiDraft(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const contestId = formData.get("contestId");
+  const guard = await guardSetterEdit(contestId);
+  if (!guard.ok) return blocked(guard.why);
+
+  const admin = createAdminClient();
+
+  // 화면의 자료 칸에 적힌 글을 먼저 저장한다.
+  // 공고 2.5절 1번은 「붙여 넣은 자료로」 초안을 만들라고 한다. source-save 를
+  // 누르지 않고 ai-draft 를 눌러도 방금 붙여 넣은 글이 쓰이게 한다.
+  const typed = String(formData.get("source") ?? "").trim();
+  let sourceText = typed;
+  if (typed) {
+    await admin
+      .from("qz_contests")
+      .update({ source_text: typed, source_saved_at: new Date().toISOString() })
+      .eq("id", guard.contest.id);
+  } else {
+    sourceText = String(guard.contest.source_text ?? "").trim();
+  }
+
+  const 손으로 = "아래 「문항 넣기」 칸에 손으로 넣어 등록할 수 있습니다.";
+
+  if (!sourceText) {
+    return failed(`대회 자료가 비어 있습니다. 자료를 붙여 넣고 다시 누르거나, ${손으로}`);
+  }
+
+  const result = await requestDrafts(sourceText);
+  if (!result.ok) return failed(`${result.why} ${손으로}`);
+
+  const rows = result.drafts.map((d) => ({
+    contest_id: guard.contest.id,
+    body: d.body,
+    choices: d.choices,
+    correct_choice: d.correct,
+    approved: false, // 공고 2.2절 2번
+    criterion: d.criterion || null,
+    evidence: d.evidence || null,
+    evidence_source: d.evidenceSource || null,
+    origin: "ai",
+  }));
+
+  const { error } = await admin.from("qz_questions").insert(rows);
+  if (error) return failed(`초안을 저장하지 못했습니다. (${error.message}) ${손으로}`);
+
+  revalidatePath(`/contests/${guard.contest.id}`);
+  return {
+    result:
+      `AI 초안 ${rows.length}개를 만들었습니다. ` +
+      "내용과 근거를 확인한 뒤 승인하세요. 고칠 것이 있으면 손으로 넣는 칸을 쓰세요.",
+  };
 }
