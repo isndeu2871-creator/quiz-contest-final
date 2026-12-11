@@ -90,9 +90,16 @@ create table if not exists qz_attempts (
     end
   ) stored,
   -- 공고 2.2절 5번: 제한 시간 300초를 넘기면 지각 제출
+  -- 공고 2.2절 6번이 「걸린 시간은 초 단위, 소수점 아래 버림」이라 했으므로
+  -- 지각 판정도 버림한 초로 한다. 앱의 lib/attempt.ts isLate 와 같은 식이다.
+  --
+  -- 2026-12-11 까지는 (submitted_at - started_at) > interval '300 seconds' 였다.
+  -- 버림이 없어 경과 300.001~300.999초 구간에서 앱과 갈렸다. 그 구간에서 앱은
+  -- 「제출」로 보아 점수를 주는데 순위표는 DB 를 믿고 그 행을 뺐다.
+  -- 마이그레이션 qz_fix_is_late_floor 로 고쳤다.
   is_late        boolean generated always as (
     case when submitted_at is null then null
-         else (submitted_at - started_at) > interval '300 seconds'
+         else floor(extract(epoch from (submitted_at - started_at))) > 300
     end
   ) stored,
   -- 공고 2.2절 4번: 한 대회에 한 번만 응시

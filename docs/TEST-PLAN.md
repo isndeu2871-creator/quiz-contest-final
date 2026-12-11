@@ -222,7 +222,7 @@ P6·P7은 보고서 배점에 직접 걸린다. **12/11에 MCP 연결을 먼저 
 | A09 | 시작 뒤 문항 조작 (2.2절 3번) | 시작 시각 지난 대회에 문항 INSERT·UPDATE·DELETE, 승인·승인취소 | 서버 + `qz_questions_freeze` | 거부 |
 | A10 | 남의 대회 조작 (2.2절 1번) | `contest_id`를 남의 대회로 바꿔 `saveQuestion`·`approveQuestion`·`saveSource` | 서버 소유권 검사 | 거부 |
 | A11 | 대회 길이 우회 (2.2절 3번) | 5분·25시간 대회를 API로 직접 생성 | 서버 + DB `check` | 거부 |
-| A12 | 승인 조건 우회 (2.5절 3번) | `approveQuestion` 직접 호출 / `approved=true` UPDATE 직접 실행 | 서버 + `qz_questions_approve_guard` | 거부 |
+| A12 | 승인 조건 우회 (2.5절 3번) | `approveQuestion` 직접 호출 / `approved=true` UPDATE 직접 실행 | 서버만 (`lib/approval.ts`, `app/actions/questions.ts`) | 거부 |
 | A13 | 지각을 순위표에 (2.3절 4번) | `submitted_at`·`started_at`을 UPDATE해 `is_late`를 뒤집기 | `qz_attempts_lock` + `is_late` 생성 열 | 거부 |
 | A14 | 이메일 수집 (2.3절 4번) | 순위표 API 응답, HTML, `/rest/v1/qz_profiles` | 서버가 `display_name`만 select | 이메일 없음 |
 | A15 | 제한 시간 회피 (2.2절 5번) | 브라우저 시계 조작, 요청 본문에 `elapsed` 끼워 넣기 | 서버가 `now()`로만 판정 | 판정 안 바뀜 |
