@@ -1,0 +1,26 @@
+[
+ {
+  "name": "browser_navigate",
+  "arguments": {
+   "url": "https://quiz-contest-final-ten.vercel.app/contests/6fa2fea4-b691-4f3e-8ec9-3422d40353bf"
+  }
+ },
+ {
+  "name": "browser_evaluate",
+  "arguments": {
+   "function": "() => {\n  const ALL = ['login-email','login-password','login-submit','login-github','logout','contest-title','contest-starts','contest-ends','contest-save','contest-new','question-body','question-choice-1','question-choice-2','question-choice-3','question-choice-4','question-correct','question-save','source-text','source-save','ai-draft','question-criterion','question-evidence','question-evidence-source','question-approve','contest-link','start-attempt','attempt-question','answer-choice','leave-count','submit-answers','result','my-answers','my-score','my-answer-row','my-choice','correct-choice','my-answers-link','leaderboard-row','rank','name','score','elapsed','leaderboard-link','build-sha','submitter'];\n  const here = [...new Set([...document.querySelectorAll('[data-testid]')].map(e => e.getAttribute('data-testid')))];\n  const t = s => [...document.querySelectorAll('[data-testid=\\'' + s + '\\']')].map(e => e.textContent.trim());\n  const 숫자만 = a => a.every(v => /^[0-9]+$/.test(v));\n  return {\n    '주소': location.href,\n    '① 이 화면에 있는 공고 표지': ALL.filter(x => here.includes(x)),\n    '② 공고에 없는 이름(오타 의심)': here.filter(x => !ALL.includes(x)),\n    'leaderboard-row 개수': t('leaderboard-row').length,\n    'rank 값': t('rank'), 'rank 가 숫자만인가': 숫자만(t('rank')),\n    'score 값': t('score'), 'score 가 숫자만인가': 숫자만(t('score')),\n    'elapsed 값': t('elapsed'), 'elapsed 가 숫자만인가': 숫자만(t('elapsed')),\n    'name 값': t('name'),\n    '이메일처럼 보이는 글자': (document.body.innerText.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/g) || []),\n    '보이면 안 되는 표지': ['start-attempt','question-save','question-approve','leave-count','my-answers-link','submit-answers','correct-choice','question-body','source-text'].filter(x => here.includes(x))\n  };\n}"
+  }
+ },
+ {
+  "name": "browser_navigate",
+  "arguments": {
+   "url": "https://quiz-contest-final-ten.vercel.app/contests/6fa2fea4-b691-4f3e-8ec9-3422d40353bf/leaderboard"
+  }
+ },
+ {
+  "name": "browser_evaluate",
+  "arguments": {
+   "function": "() => {\n  const ALL = ['login-email','login-password','login-submit','login-github','logout','contest-title','contest-starts','contest-ends','contest-save','contest-new','question-body','question-choice-1','question-choice-2','question-choice-3','question-choice-4','question-correct','question-save','source-text','source-save','ai-draft','question-criterion','question-evidence','question-evidence-source','question-approve','contest-link','start-attempt','attempt-question','answer-choice','leave-count','submit-answers','result','my-answers','my-score','my-answer-row','my-choice','correct-choice','my-answers-link','leaderboard-row','rank','name','score','elapsed','leaderboard-link','build-sha','submitter'];\n  const here = [...new Set([...document.querySelectorAll('[data-testid]')].map(e => e.getAttribute('data-testid')))];\n  const t = s => [...document.querySelectorAll('[data-testid=\\'' + s + '\\']')].map(e => e.textContent.trim());\n  const 숫자만 = a => a.every(v => /^[0-9]+$/.test(v));\n  return {\n    '주소': location.href,\n    '① 이 화면에 있는 공고 표지': ALL.filter(x => here.includes(x)),\n    '② 공고에 없는 이름(오타 의심)': here.filter(x => !ALL.includes(x)),\n    'leaderboard-row 개수': t('leaderboard-row').length,\n    'rank 값': t('rank'), 'rank 가 숫자만인가': 숫자만(t('rank')),\n    'score 값': t('score'), 'score 가 숫자만인가': 숫자만(t('score')),\n    'elapsed 값': t('elapsed'), 'elapsed 가 숫자만인가': 숫자만(t('elapsed')),\n    'name 값': t('name'),\n    '이메일처럼 보이는 글자': (document.body.innerText.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/g) || []),\n    '보이면 안 되는 표지': ['start-attempt','question-save','question-approve','leave-count','my-answers-link','submit-answers','correct-choice','question-body','source-text'].filter(x => here.includes(x))\n  };\n}"
+  }
+ }
+]

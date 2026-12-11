@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Claude Code 로컬 승인 기록 (커밋하지 않는다)
 .claude/settings.local.json
+
+# Playwright MCP 가 남기는 스냅숏
+.playwright-mcp/
