@@ -15,7 +15,15 @@
 --   - publishable 키로 5개 테이블 select → 전부 HTTP 401 (42501)
 --   - secret 키로 5개 테이블 select → 전부 HTTP 200, 0행
 --
--- 아직 넣지 않은 것: 트리거 6개 (DESIGN 2.9절, PLAN T21). 현재 트리거 0개.
+-- 트리거 5개가 붙어 있다 (아래 5장·6장). 2026-12-11 에 조회해 확인한 목록:
+--   qz_attempts  → qz_attempts_lock_after_submit
+--   qz_contests  → qz_contests_lock_times_after_start
+--   qz_profiles  → qz_profiles_lock_role
+--   qz_questions → qz_questions_lock_after_start
+--   qz_responses → qz_responses_lock_after_submit
+--
+-- 이 머리글은 커밋 dbcb758 부터 2026-12-11 까지 「현재 트리거 0개」라고 잘못
+-- 적혀 있었다. 같은 커밋이 5장·6장의 트리거를 더하면서 머리글을 고치지 않았다.
 
 
 -- ============================================================
