@@ -150,7 +150,7 @@
 
 | | 요구 | 지금 |
 |---|---|---|
-| ① | Playwright MCP 로 배포 앱의 기능을 시험한 대화 화면 | **없음** |
+| ① | Playwright MCP 로 배포 앱의 기능을 시험한 대화 화면 | **2026-12-11 에 함** |
 | ② | Supabase MCP 로 테이블과 접근 설정을 확인한 대화 화면 | 있음 |
 | ③ | Supabase MCP 로 접근 설정을 바꾼 대화 화면 | 있음 |
 
@@ -159,8 +159,32 @@
 (PowerShell `Invoke-WebRequest`), Supabase MCP 로 얻은 것이다.
 실제로 눌러 본 결과가 맞지만, 공고 4번 ①이 지정한 도구는 아니다.
 
-그래서 `.mcp.json` 에 Playwright MCP 를 붙였다(2026-12-11). 이것으로 배포 앱을
-다시 시험해 그 대화 화면을 증거로 남겨야 한다.
+그래서 `.mcp.json` 에 Playwright MCP 를 붙였다(2026-12-11, 커밋 `d6ba537`).
+
+붙이고 보니 이어받은 세션에는 적용되지 않았다. 세션은 켜질 때 쓸 도구 목록을
+정하고 그 뒤로 바꾸지 않기 때문이다. 앱을 다시 켜도 그 대화의 도구는 그대로다.
+그래서 MCP 서버를 stdio 로 직접 띄워 JSON-RPC 로 부르는 방식으로 돌렸다.
+도구는 `tests/playwright-mcp/` 에 있다.
+
+#### Playwright MCP 로 확인한 것 (2026-12-11, 배포 앱 `5aa6021`)
+
+공고 2.6.11항의 표지 점검 코드를 그대로 `browser_evaluate` 에 넣어 돌렸다.
+로그인은 하지 않았다. 아래는 모두 익명 상태의 결과다.
+
+| 화면 | 공고 표지 | 어긋난 곳 |
+|---|---|---|
+| `/` | `contest-link` 5개, `build-sha` `5aa6021`, `submitter` `1972 임유주` | 없음. 쪽 나누기·「더 보기」 없음 |
+| `/login` | `login-email`, `login-password`, `login-submit`, `login-github` | 없음 |
+| `/contests/<id>` | `leaderboard-link` | 없음. `start-attempt`·`question-save`·`leave-count` 등 전용 표지 0개 |
+| `/contests/<id>/leaderboard` | `leaderboard-row` 3개, `rank` 1·1·3, `score` 5·5·3, `elapsed` 50·50·71 | 없음. 모두 숫자만, 이메일 없음 |
+
+네 화면 모두 ②「공고에 없는 이름(오타 의심)」이 0개였다.
+
+첫 화면에 로그인 칸이 없는 것은 규칙대로다. 공고 2.6.1항 첫 줄이
+「로그인 칸은 첫 화면이나 `/login` 화면에 둠」이다.
+
+로그인해야 보이는 화면(응시 화면, 내 답안, 출제자 화면)은 Playwright MCP 로
+확인하지 않았다. 그 화면들은 내장 브라우저로 확인한 기록이 아래 ①~⑥ 절에 있다.
 
 ### 판단이 갈릴 수 있는 곳 하나
 
