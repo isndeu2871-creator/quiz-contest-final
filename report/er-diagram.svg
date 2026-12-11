@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="880" viewBox="0 0 1180 880" font-family="'Malgun Gothic','맑은 고딕',Meiryo,sans-serif">
+<defs><marker id="one" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto"><line x1="6" y1="1" x2="6" y2="11" stroke="#333" stroke-width="1.6"/></marker></defs>
+<rect width="1180" height="880" fill="#ffffff"/>
+<rect x="30" y="34" width="250" height="100" rx="6" fill="#fafafa" stroke="#333" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M30 64 h250" stroke="#333" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="31" y="35" width="248" height="29" rx="5" fill="#eeeeee"/>
+<text x="42" y="54" font-size="14.5" font-weight="700" font-family="'Consolas','D2Coding',monospace" fill="#111">auth.users</text>
+<text x="268" y="54" font-size="11.5" text-anchor="end" fill="#667">Supabase 가 관리</text>
+<text x="40" y="80" font-size="9.5" font-weight="700" fill="#b33">PK</text>
+<text x="86" y="80" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">id</text>
+<text x="268" y="80" font-size="10.5" text-anchor="end" fill="#889">uuid</text>
+<text x="86" y="101" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">email</text>
+<text x="268" y="101" font-size="10.5" text-anchor="end" fill="#889">text</text>
+<path d="M30 110 h250" stroke="#ddd" stroke-width="1"/>
+<rect x="30" y="186" width="250" height="142" rx="6" fill="#ffffff" stroke="#333" stroke-width="1.6"/>
+<path d="M30 216 h250" stroke="#333" stroke-width="1.6"/>
+<rect x="31" y="187" width="248" height="29" rx="5" fill="#e8eef5"/>
+<text x="42" y="206" font-size="14.5" font-weight="700" font-family="'Consolas','D2Coding',monospace" fill="#111">qz_profiles</text>
+<text x="268" y="206" font-size="11.5" text-anchor="end" fill="#667">사람</text>
+<text x="40" y="232" font-size="9.5" font-weight="700" fill="#b33">PK,FK</text>
+<text x="86" y="232" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">user_id</text>
+<text x="268" y="232" font-size="10.5" text-anchor="end" fill="#889">uuid</text>
+<circle cx="78" cy="228" r="2.1" fill="#2a6"/>
+<text x="86" y="253" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">display_name</text>
+<text x="268" y="253" font-size="10.5" text-anchor="end" fill="#889">text</text>
+<circle cx="78" cy="249" r="2.1" fill="#2a6"/>
+<text x="86" y="274" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">role</text>
+<text x="268" y="274" font-size="10.5" text-anchor="end" fill="#889">setter | player</text>
+<circle cx="78" cy="270" r="2.1" fill="#2a6"/>
+<text x="86" y="295" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">created_at</text>
+<text x="268" y="295" font-size="10.5" text-anchor="end" fill="#889">timestamptz</text>
+<path d="M30 304 h250" stroke="#ddd" stroke-width="1"/>
+<rect x="400" y="150" width="300" height="226" rx="6" fill="#ffffff" stroke="#333" stroke-width="1.6"/>
+<path d="M400 180 h300" stroke="#333" stroke-width="1.6"/>
+<rect x="401" y="151" width="298" height="29" rx="5" fill="#e8eef5"/>
+<text x="412" y="170" font-size="14.5" font-weight="700" font-family="'Consolas','D2Coding',monospace" fill="#111">qz_contests</text>
+<text x="688" y="170" font-size="11.5" text-anchor="end" fill="#667">대회</text>
+<text x="410" y="196" font-size="9.5" font-weight="700" fill="#b33">PK</text>
+<text x="456" y="196" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">id</text>
+<text x="688" y="196" font-size="10.5" text-anchor="end" fill="#889">uuid</text>
+<circle cx="448" cy="192" r="2.1" fill="#2a6"/>
+<text x="410" y="217" font-size="9.5" font-weight="700" fill="#b33">FK</text>
+<text x="456" y="217" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">setter_id</text>
+<text x="688" y="217" font-size="10.5" text-anchor="end" fill="#889">uuid</text>
+<circle cx="448" cy="213" r="2.1" fill="#2a6"/>
+<text x="456" y="238" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">title</text>
+<text x="688" y="238" font-size="10.5" text-anchor="end" fill="#889">text</text>
+<circle cx="448" cy="234" r="2.1" fill="#2a6"/>
+<text x="456" y="259" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">starts_at</text>
+<text x="688" y="259" font-size="10.5" text-anchor="end" fill="#889">timestamptz</text>
+<circle cx="448" cy="255" r="2.1" fill="#2a6"/>
+<text x="456" y="280" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">ends_at</text>
+<text x="688" y="280" font-size="10.5" text-anchor="end" fill="#889">timestamptz</text>
+<circle cx="448" cy="276" r="2.1" fill="#2a6"/>
+<text x="456" y="301" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">source_text</text>
+<text x="688" y="301" font-size="10.5" text-anchor="end" fill="#889">대회 자료</text>
+<text x="456" y="322" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">source_saved_at</text>
+<text x="688" y="322" font-size="10.5" text-anchor="end" fill="#889">timestamptz</text>
+<text x="456" y="343" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">created_at</text>
+<text x="688" y="343" font-size="10.5" text-anchor="end" fill="#889">timestamptz</text>
+<path d="M400 352 h300" stroke="#ddd" stroke-width="1"/>
+<rect x="820" y="34" width="326" height="310" rx="6" fill="#ffffff" stroke="#333" stroke-width="1.6"/>
+<path d="M820 64 h326" stroke="#333" stroke-width="1.6"/>
+<rect x="821" y="35" width="324" height="29" rx="5" fill="#e8eef5"/>
+<text x="832" y="54" font-size="14.5" font-weight="700" font-family="'Consolas','D2Coding',monospace" fill="#111">qz_questions</text>
+<text x="1134" y="54" font-size="11.5" text-anchor="end" fill="#667">문항</text>
+<text x="830" y="80" font-size="9.5" font-weight="700" fill="#b33">PK</text>
+<text x="876" y="80" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">id</text>
+<text x="1134" y="80" font-size="10.5" text-anchor="end" fill="#889">uuid</text>
+<circle cx="868" cy="76" r="2.1" fill="#2a6"/>
+<text x="830" y="101" font-size="9.5" font-weight="700" fill="#b33">FK</text>
+<text x="876" y="101" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">contest_id</text>
+<text x="1134" y="101" font-size="10.5" text-anchor="end" fill="#889">uuid</text>
+<circle cx="868" cy="97" r="2.1" fill="#2a6"/>
+<text x="876" y="122" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">body</text>
+<text x="1134" y="122" font-size="10.5" text-anchor="end" fill="#889">text</text>
+<circle cx="868" cy="118" r="2.1" fill="#2a6"/>
+<text x="876" y="143" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">choices</text>
+<text x="1134" y="143" font-size="10.5" text-anchor="end" fill="#889">선택지 4개</text>
+<circle cx="868" cy="139" r="2.1" fill="#2a6"/>
+<text x="876" y="164" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">correct_choice</text>
+<text x="1134" y="164" font-size="10.5" text-anchor="end" fill="#889">섞기 전 1~4</text>
+<circle cx="868" cy="160" r="2.1" fill="#2a6"/>
+<text x="876" y="185" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">approved</text>
+<text x="1134" y="185" font-size="10.5" text-anchor="end" fill="#889">boolean</text>
+<circle cx="868" cy="181" r="2.1" fill="#2a6"/>
+<text x="876" y="206" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">criterion</text>
+<text x="1134" y="206" font-size="10.5" text-anchor="end" fill="#889">판단 기준</text>
+<text x="876" y="227" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">evidence</text>
+<text x="1134" y="227" font-size="10.5" text-anchor="end" fill="#889">근거 문장</text>
+<text x="876" y="248" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">evidence_source</text>
+<text x="1134" y="248" font-size="10.5" text-anchor="end" fill="#889">근거의 출처</text>
+<text x="876" y="269" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">origin</text>
+<text x="1134" y="269" font-size="10.5" text-anchor="end" fill="#889">manual | ai</text>
+<text x="876" y="290" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">created_at</text>
+<text x="1134" y="290" font-size="10.5" text-anchor="end" fill="#889">timestamptz</text>
+<text x="876" y="311" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">approved_at</text>
+<text x="1134" y="311" font-size="10.5" text-anchor="end" fill="#889">timestamptz</text>
+<path d="M820 320 h326" stroke="#ddd" stroke-width="1"/>
+<rect x="400" y="430" width="300" height="310" rx="6" fill="#ffffff" stroke="#333" stroke-width="1.6"/>
+<path d="M400 460 h300" stroke="#333" stroke-width="1.6"/>
+<rect x="401" y="431" width="298" height="29" rx="5" fill="#e8eef5"/>
+<text x="412" y="450" font-size="14.5" font-weight="700" font-family="'Consolas','D2Coding',monospace" fill="#111">qz_attempts</text>
+<text x="688" y="450" font-size="11.5" text-anchor="end" fill="#667">응시</text>
+<text x="410" y="476" font-size="9.5" font-weight="700" fill="#b33">PK</text>
+<text x="456" y="476" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">id</text>
+<text x="688" y="476" font-size="10.5" text-anchor="end" fill="#889">uuid</text>
+<circle cx="448" cy="472" r="2.1" fill="#2a6"/>
+<text x="410" y="497" font-size="9.5" font-weight="700" fill="#b33">FK</text>
+<text x="456" y="497" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">contest_id</text>
+<text x="688" y="497" font-size="10.5" text-anchor="end" fill="#889">uuid</text>
+<circle cx="448" cy="493" r="2.1" fill="#2a6"/>
+<text x="410" y="518" font-size="9.5" font-weight="700" fill="#b33">FK</text>
+<text x="456" y="518" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">player_id</text>
+<text x="688" y="518" font-size="10.5" text-anchor="end" fill="#889">uuid</text>
+<circle cx="448" cy="514" r="2.1" fill="#2a6"/>
+<text x="456" y="539" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">started_at</text>
+<text x="688" y="539" font-size="10.5" text-anchor="end" fill="#889">timestamptz</text>
+<circle cx="448" cy="535" r="2.1" fill="#2a6"/>
+<text x="456" y="560" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">submitted_at</text>
+<text x="688" y="560" font-size="10.5" text-anchor="end" fill="#889">timestamptz</text>
+<circle cx="448" cy="556" r="2.1" fill="#2a6"/>
+<text x="456" y="581" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">score</text>
+<text x="688" y="581" font-size="10.5" text-anchor="end" fill="#889">int</text>
+<circle cx="448" cy="577" r="2.1" fill="#2a6"/>
+<text x="456" y="602" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">leave_count</text>
+<text x="688" y="602" font-size="10.5" text-anchor="end" fill="#889">이탈 횟수</text>
+<text x="456" y="623" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">question_order</text>
+<text x="688" y="623" font-size="10.5" text-anchor="end" fill="#889">섞은 문항 순서</text>
+<text x="456" y="644" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">choice_order</text>
+<text x="688" y="644" font-size="10.5" text-anchor="end" fill="#889">섞은 선택지 순서</text>
+<text x="456" y="665" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">created_at</text>
+<text x="688" y="665" font-size="10.5" text-anchor="end" fill="#889">timestamptz</text>
+<text x="410" y="686" font-size="9.5" font-weight="700" fill="#b33">/</text>
+<text x="456" y="686" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">elapsed_sec</text>
+<text x="688" y="686" font-size="10.5" text-anchor="end" fill="#889">생성열</text>
+<text x="410" y="707" font-size="9.5" font-weight="700" fill="#b33">/</text>
+<text x="456" y="707" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="400" fill="#777">is_late</text>
+<text x="688" y="707" font-size="10.5" text-anchor="end" fill="#889">생성열</text>
+<path d="M400 716 h300" stroke="#ddd" stroke-width="1"/>
+<rect x="820" y="470" width="326" height="121" rx="6" fill="#ffffff" stroke="#333" stroke-width="1.6"/>
+<path d="M820 500 h326" stroke="#333" stroke-width="1.6"/>
+<rect x="821" y="471" width="324" height="29" rx="5" fill="#e8eef5"/>
+<text x="832" y="490" font-size="14.5" font-weight="700" font-family="'Consolas','D2Coding',monospace" fill="#111">qz_responses</text>
+<text x="1134" y="490" font-size="11.5" text-anchor="end" fill="#667">답안</text>
+<text x="830" y="516" font-size="9.5" font-weight="700" fill="#b33">PK,FK</text>
+<text x="876" y="516" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">attempt_id</text>
+<text x="1134" y="516" font-size="10.5" text-anchor="end" fill="#889">uuid</text>
+<circle cx="868" cy="512" r="2.1" fill="#2a6"/>
+<text x="830" y="537" font-size="9.5" font-weight="700" fill="#b33">PK,FK</text>
+<text x="876" y="537" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">question_id</text>
+<text x="1134" y="537" font-size="10.5" text-anchor="end" fill="#889">uuid</text>
+<circle cx="868" cy="533" r="2.1" fill="#2a6"/>
+<text x="876" y="558" font-size="12.5" font-family="'Consolas','D2Coding',monospace" font-weight="600" fill="#111">choice</text>
+<text x="1134" y="558" font-size="10.5" text-anchor="end" fill="#889">섞기 전 1~4</text>
+<circle cx="868" cy="554" r="2.1" fill="#2a6"/>
+<path d="M820 567 h326" stroke="#ddd" stroke-width="1"/>
+<text x="410" y="732" font-size="10.5" fill="#b33" font-family="'Consolas','D2Coding',monospace">UNIQUE (contest_id, player_id)</text>
+<path d="M155 134 L155 186" stroke="#333" stroke-width="1.6" fill="none"/>
+<text x="163" y="168" font-size="11" text-anchor="start" fill="#334"><tspan font-family="'Consolas','D2Coding',monospace">user_id</tspan></text>
+<text x="163" y="181" font-size="9.5" text-anchor="start" fill="#b33">on delete cascade</text>
+<path d="M148 136 L162 136" stroke="#333" stroke-width="1.6"/>
+<path d="M148 184 L162 184" stroke="#333" stroke-width="1.6"/>
+<path d="M280 238 L400 238" stroke="#333" stroke-width="1.6" fill="none"/>
+<text x="340.0" y="215" font-size="10.5" text-anchor="middle" fill="#667">대회를 연다</text>
+<text x="340.0" y="229" font-size="11" text-anchor="middle" fill="#334"><tspan font-family="'Consolas','D2Coding',monospace">setter_id</tspan></text>
+<path d="M284 231 L284 245" stroke="#333" stroke-width="1.6"/>
+<path d="M392 238 L399 231 M392 238 L399 245 M392 238 L399 238" stroke="#333" stroke-width="1.6" fill="none"/>
+<path d="M155 328 L155 508 L400 508" stroke="#333" stroke-width="1.6" fill="none"/>
+<text x="162" y="485" font-size="10.5" text-anchor="start" fill="#667">응시한다</text>
+<text x="162" y="499" font-size="11" text-anchor="start" fill="#334"><tspan font-family="'Consolas','D2Coding',monospace">player_id</tspan></text>
+<path d="M148 332 L162 332" stroke="#333" stroke-width="1.6"/>
+<path d="M392 508 L399 501 M392 508 L399 515 M392 508 L399 508" stroke="#333" stroke-width="1.6" fill="none"/>
+<path d="M700 190 L760.0 190 L760.0 134 L820 134" stroke="#333" stroke-width="1.6" fill="none"/>
+<text x="760.0" y="168" font-size="11" text-anchor="middle" fill="#334"><tspan font-family="'Consolas','D2Coding',monospace">contest_id</tspan></text>
+<text x="760.0" y="181" font-size="9.5" text-anchor="middle" fill="#b33">on delete cascade</text>
+<path d="M704 183 L704 197" stroke="#333" stroke-width="1.6"/>
+<path d="M812 134 L819 127 M812 134 L819 141 M812 134 L819 134" stroke="#333" stroke-width="1.6" fill="none"/>
+<path d="M550 376 L550 430" stroke="#333" stroke-width="1.6" fill="none"/>
+<text x="558" y="404" font-size="11" text-anchor="start" fill="#334"><tspan font-family="'Consolas','D2Coding',monospace">contest_id</tspan></text>
+<path d="M543 380 L557 380" stroke="#333" stroke-width="1.6"/>
+<path d="M550 422 L543 429 M550 422 L557 429 M550 422 L550 429" stroke="#333" stroke-width="1.6" fill="none"/>
+<path d="M700 522 L820 522" stroke="#333" stroke-width="1.6" fill="none"/>
+<text x="760.0" y="500" font-size="11" text-anchor="middle" fill="#334"><tspan font-family="'Consolas','D2Coding',monospace">attempt_id</tspan></text>
+<text x="760.0" y="513" font-size="9.5" text-anchor="middle" fill="#b33">on delete cascade</text>
+<path d="M704 515 L704 529" stroke="#333" stroke-width="1.6"/>
+<path d="M812 522 L819 515 M812 522 L819 529 M812 522 L819 522" stroke="#333" stroke-width="1.6" fill="none"/>
+<path d="M1060 344 L1060 470" stroke="#333" stroke-width="1.6" fill="none"/>
+<text x="1068" y="404" font-size="11" text-anchor="start" fill="#334"><tspan font-family="'Consolas','D2Coding',monospace">question_id</tspan></text>
+<path d="M1053 348 L1067 348" stroke="#333" stroke-width="1.6"/>
+<path d="M1060 462 L1053 469 M1060 462 L1067 469 M1060 462 L1060 469" stroke="#333" stroke-width="1.6" fill="none"/>
+<rect x="30" y="772" width="1120" height="86" rx="6" fill="#fbfbfc" stroke="#ccc"/>
+<text x="46" y="794" font-size="12.5" font-weight="700" fill="#111">읽는 법</text>
+<circle cx="52" cy="814" r="2.6" fill="#2a6"/>
+<text x="62" y="818" font-size="11.5" fill="#334">진한 글씨 + 초록 점 = 공고 2.7.3항이 이름을 고정한 열. 흐린 글씨 = 더한 열(공고 2.7.2항이 허용)</text>
+<path d="M46 838 L74 838" stroke="#333" stroke-width="1.6"/><path d="M50 831 L50 845" stroke="#333" stroke-width="1.6"/><path d="M66 838 L73 831 M66 838 L73 845 M66 838 L73 838" stroke="#333" stroke-width="1.6" fill="none"/>
+<text x="84" y="842" font-size="11.5" fill="#334">왼쪽이 1, 오른쪽이 여럿 (까마귀발). 선 위 글씨는 외래키 열 이름</text>
+<text x="700" y="818" font-size="11.5" fill="#334"><tspan font-family="'Consolas','D2Coding',monospace" font-weight="700" fill="#b33">PK</tspan> 기본키 · <tspan font-family="'Consolas','D2Coding',monospace" font-weight="700" fill="#b33">FK</tspan> 외래키 · <tspan font-family="'Consolas','D2Coding',monospace" font-weight="700" fill="#b33">/</tspan> 생성열(DB 가 계산)</text>
+<text x="700" y="842" font-size="11.5" fill="#334">테이블 5개 모두 RLS 켬 · 정책 0개 · anon·authenticated 권한 0건 · 트리거 5개</text>
+</svg>
