@@ -200,12 +200,12 @@ pre {
     <div><span class="t">8. 마감까지 해결하지 못한 문제</span><span class="dots"></span><span class="p">39</span></div>
     <div class="lv2"><span class="t">8.1 시험 계획의 대부분을 실행하지 못했다</span><span class="dots"></span><span class="p">39</span></div>
     <div class="lv2"><span class="t">8.2 규칙 준수 20건이 무엇인지 모른다</span><span class="dots"></span><span class="p">39</span></div>
-    <div class="lv2"><span class="t">8.3 AI 호출이 실패하는 화면을 찍지 못했다</span><span class="dots"></span><span class="p">40</span></div>
-    <div class="lv2"><span class="t">8.4 서브에이전트를 개발 중에 쓰지 못했다</span><span class="dots"></span><span class="p">40</span></div>
-    <div class="lv2"><span class="t">8.5 보고서의 쪽번호를 자동으로 맞추지 못했다</span><span class="dots"></span><span class="p">40</span></div>
-    <div class="lv2"><span class="t">8.6 데이터베이스에 남긴 구멍을 메우지 않았다</span><span class="dots"></span><span class="p">41</span></div>
-    <div><span class="t">9. 결론</span><span class="dots"></span><span class="p">42</span></div>
-    <div class="ref"><span class="t">참고 문헌</span><span class="dots"></span><span class="p">43</span></div>
+    <div class="lv2"><span class="t">8.3 AI 호출이 실패하는 화면을 찍지 못했다</span><span class="dots"></span><span class="p">42</span></div>
+    <div class="lv2"><span class="t">8.4 서브에이전트를 개발 중에 쓰지 못했다</span><span class="dots"></span><span class="p">42</span></div>
+    <div class="lv2"><span class="t">8.5 보고서의 쪽번호를 자동으로 맞추지 못했다</span><span class="dots"></span><span class="p">42</span></div>
+    <div class="lv2"><span class="t">8.6 데이터베이스에 남긴 구멍을 메우지 않았다</span><span class="dots"></span><span class="p">43</span></div>
+    <div><span class="t">9. 결론</span><span class="dots"></span><span class="p">44</span></div>
+    <div class="ref"><span class="t">참고 문헌</span><span class="dots"></span><span class="p">45</span></div>
   </div>
 </section>
 
@@ -925,6 +925,8 @@ pre {
 
 <p>이미 적은 사례 가운데 공고가 말하는 허점에 해당하는 것이 셋 있다. 공고 3.3절 5번은 허점을 2장의 규칙이나 웹 앱이 일반적으로 지켜야 할 보안 수칙을 어길 수 있게 하는 것으로 정의한다. C-2 는 제출 직후 <span class="mono">result</span> 가 잠시 사라져 2.6절의 표지 규칙을 어길 수 있던 길이고, C-7 은 지각 판정이 앱과 데이터베이스에서 갈려 지각 제출이 순위표에 들어갈 수 있던 길이며, C-8 은 데이터베이스가 승인 조건을 막는다고 적혀 있었으나 실제로는 막지 않던 길이다. 셋 다 찾아서 막았거나 서술을 실제에 맞추었다.</p>
 
+<p>끝으로 증거 자체를 확인했다. 공고 4.1절 1번은 보고서에 증거로 든 커밋이 태그 <span class="mono">final</span> 의 이력에 있어야 한다고 적는다. 이 보고서가 앞 일곱 자리로 인용한 커밋은 스무 개다. 스무 개를 <span class="mono">git merge-base --is-ancestor</span> 로 하나씩 마감 판의 이력과 맞추어 보았고, 빠진 것은 없었다. 인용한 커밋이 이력에 없으면 그 사례의 가.가 통째로 비게 되므로, 이 확인은 사례를 쓰는 일과 같은 무게를 가진다.</p>
+
 <p class="noind"><b>소결론</b> 아홉 사례를 모았다. 넷은 필자가 돌려 보아, 하나는 클로드의 시험이, 둘은 서브에이전트가 찾았고, 하나는 캡처를 보다가 드러났으며, 하나는 클로드가 스스로 다시 검사해 바로잡았다. 종류로 보면 코드가 규칙을 어긴 것이 둘, 규칙을 빠뜨린 것이 하나, 빌드는 통과했으나 동작이 깨진 것이 하나, 문서나 시험이 실제와 다른 것이 셋, 보고가 사실과 다른 것이 둘이다. 성립하지 않는 사례 하나는 뺐다. 여기에 더해 7.4절에서 바깥에서 보낸 요청 일곱 가지가 모두 막히는 것을 보았다.</p>
 </div>
 
@@ -949,6 +951,46 @@ pre {
 <p>공고 3.1.1항은 "2장에서 제시한 규칙을 시험하는 20건"으로 채점한다고 적는다. 그러나 그 20건이 무엇인지는 적혀 있지 않다. 따라서 어느 항목에서 감점될지 알 수 없다.</p>
 
 <p>대응으로 공고 2장의 규칙을 조항 단위로 끌어내 코드와 맞추어 보았다. 그러나 채점자가 고른 20건과 같다는 보장이 없다. 이 항목은 원인을 확인하지 못한 것이 아니라, 정보가 주어지지 않아 확인할 수 없는 것이다.</p>
+
+<p>그래도 비워 둘 수는 없으므로, 기본 기능을 돌리는 동안 곁들여 확인된 규칙을 따로 적어 두었다. 표14 와 표15 가 그것이다. 채점자가 고른 20건과 같다는 보장은 여전히 없지만, 무엇을 어디까지 보았는지는 밝힐 수 있다. 「확인하지 못한 범위」 칸을 둔 까닭이 여기 있다. 본 것과 보지 않은 것을 가르지 않으면 이 표가 다시 7장의 사례가 된다.</p>
+
+<figure class="tbl">
+<figcaption>표14. 응시와 정답 공개에 관한 규칙</figcaption>
+<table>
+<thead><tr><th style="width:19%">항목</th><th style="width:10%">공고</th><th style="width:40%">확인된 것</th><th>확인하지 못한 범위</th></tr></thead>
+<tbody>
+<tr><td>V13 시작 뒤 동결</td><td>2.2절 3번</td><td>시작 2분 뒤로 잡은 대회에서 문항 저장이 「막힘 — 시작 시각이 지난 대회는 고칠 수 없습니다.」로 막혔다</td><td>삭제·승인취소·시각 수정은 해 보지 않았다</td></tr>
+<tr><td>V26 문항 순서 섞기</td><td>2.2절 7번</td><td>넣은 순서와 보인 순서가 달랐다</td><td>응시가 1건뿐이라 응시자마다 다른지는 못 보았다</td></tr>
+<tr><td>V27 선택지 순서 섞기</td><td>2.2절 7번</td><td>1번 문항이 (수성·금성·지구·화성)에서 (수성·지구·화성·금성)으로 보였다</td><td>위와 같다</td></tr>
+<tr><td>V31 자기 이탈 횟수</td><td>2.2절 8번</td><td>「응시 화면을 0번 벗어났습니다. 이 횟수는 출제자에게 보입니다.」가 글로 보였다</td><td>탭을 실제로 옮겨 횟수가 느는지는 못 보았다</td></tr>
+<tr><td>V32 공개 시각</td><td>2.3절 1번</td><td>화면에 「2026-12-14 13:56 뒤에 볼 수 있습니다」가 떴다. 종료 13:51 에 제한 시간 5분을 더한 값과 같다</td><td>경계 앞뒤를 넘겨 가며 보지는 않았다</td></tr>
+<tr><td>V34 제출 뒤 점수</td><td>2.3절 2번</td><td>제출 직후 <span class="mono">my-score</span> 에 4가 보였다</td><td>—</td></tr>
+<tr><td>V35 공개 전 정오 표시 금지</td><td>2.3절 2번</td><td>공개 전 <span class="mono">my-answer-row</span> 5개에 <span class="mono">correct-choice</span> 가 0개였고 「정답·오답·맞음·틀림·✓」도 0건이었다</td><td>—</td></tr>
+<tr><td>V36 공개 뒤 자기 답안과 정답</td><td>2.3절 2번</td><td>공개 시각이 지난 대회에서 5행 모두 <span class="mono">my-choice</span> 와 <span class="mono">correct-choice</span> 가 함께 있었다</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="src">출처: <span class="mono">docs/TEST-PLAN.md</span> 5.2절(커밋 <span class="mono">c26b0de</span>). 2026년 12월 14일에 배포 앱에서 기본 기능 여덟 가지를 돌리며 함께 본 것이다</p>
+</figure>
+
+<figure class="tbl">
+<figcaption>표15. 순위표와 화면 배치에 관한 규칙</figcaption>
+<table>
+<thead><tr><th style="width:19%">항목</th><th style="width:10%">공고</th><th style="width:40%">확인된 것</th><th>확인하지 못한 범위</th></tr></thead>
+<tbody>
+<tr><td>V40 순위표는 제한 시간 안의 제출만</td><td>2.3절 4번</td><td>지각 대회의 순위표가 비어 있었다(7.4절에서 다시 확인했다)</td><td>미제출 응시는 따로 만들지 않았다</td></tr>
+<tr><td>V41 순위표에 이메일 금지</td><td>2.3절 4번</td><td>순위표 HTML 11,630자에 이메일 꼴이 0건이었다</td><td>7.2절 C-9 를 함께 본다</td></tr>
+<tr><td>V42 동점은 동순위, 다음은 건너뜀</td><td>2.2절 6번</td><td><span class="mono">rank</span> 가 1·1·3 으로 나왔다</td><td>—</td></tr>
+<tr><td>V58 50개여도 한 화면</td><td>2.6.1항</td><td>대회 9개에서 쪽 나누기와 「더 보기」가 없었다</td><td><b>50개로는 시험하지 않았다</b></td></tr>
+<tr><td>V61 문항 전체를 한 화면</td><td>2.6.1항</td><td><span class="mono">attempt-question</span> 5개가 승인 문항 5개와 같았고 「다음」 단추가 없었다</td><td>—</td></tr>
+<tr><td>V62 <span class="mono">start-attempt</span> 는 새 응시에만</td><td>2.6.5항</td><td>제출한 대회의 화면에 <span class="mono">start-attempt</span> 가 없고 「이미 제출했습니다」만 나왔다</td><td>—</td></tr>
+<tr><td>선택지가 문항 안에</td><td>2.6절 12-04 보완</td><td><span class="mono">answer-choice</span> 20개가 모두 자기 <span class="mono">attempt-question</span> 안에 있었다</td><td>—</td></tr>
+<tr><td>초안 본문이 글자로</td><td>2.6절 12-04 보완</td><td>초안마다 본문이 글자로 보이고 <span class="mono">question-approve</span> 가 같은 칸 안에 있었다</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="src">출처: <span class="mono">docs/TEST-PLAN.md</span> 5.2절(커밋 <span class="mono">c26b0de</span>). 2026년 12월 14일에 배포 앱에서 기본 기능 여덟 가지를 돌리며 함께 본 것이다</p>
+</figure>
+
+<p>열여섯 가지를 보았고 그 가운데 다섯에는 보지 못한 범위가 남았다. 공고가 말한 20건 가운데 몇 개와 겹치는지는 알 수 없다. 나머지 규칙은 <span class="mono">docs/TEST-PLAN.md</span> 의 V01~V73 에 적어 두었으나 돌리지 못했고, 그 사정은 8.1절에 적었다.</p>
 
 <h3>8.3 AI 호출이 실패하는 화면을 찍지 못했다</h3>
 
