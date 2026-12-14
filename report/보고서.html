@@ -194,17 +194,18 @@ pre {
     <div><span class="t">7. 클로드의 보고와 실제가 달랐던 곳</span><span class="dots"></span><span class="p">29</span></div>
     <div class="lv2"><span class="t">7.1 찾아낸 방법</span><span class="dots"></span><span class="p">29</span></div>
     <div class="lv2"><span class="t">7.2 사례</span><span class="dots"></span><span class="p">29</span></div>
-    <div class="lv2"><span class="t">7.3 사례에서 끌어낸 규칙</span><span class="dots"></span><span class="p">36</span></div>
+    <div class="lv2"><span class="t">7.3 사례에서 끌어낸 규칙</span><span class="dots"></span><span class="p">36</span>
+<span class="t">7.4 막혀 있는지 바깥에서 때려 본 기록</span><span class="dots"></span><span class="p">36</span></div>
 
-    <div><span class="t">8. 마감까지 해결하지 못한 문제</span><span class="dots"></span><span class="p">37</span></div>
-    <div class="lv2"><span class="t">8.1 시험 계획의 대부분을 실행하지 못했다</span><span class="dots"></span><span class="p">37</span></div>
-    <div class="lv2"><span class="t">8.2 규칙 준수 20건이 무엇인지 모른다</span><span class="dots"></span><span class="p">37</span></div>
-    <div class="lv2"><span class="t">8.3 AI 호출이 실패하는 화면을 찍지 못했다</span><span class="dots"></span><span class="p">37</span></div>
-    <div class="lv2"><span class="t">8.4 서브에이전트를 개발 중에 쓰지 못했다</span><span class="dots"></span><span class="p">38</span></div>
-    <div class="lv2"><span class="t">8.5 보고서의 쪽번호를 자동으로 맞추지 못했다</span><span class="dots"></span><span class="p">38</span></div>
-    <div class="lv2"><span class="t">8.6 데이터베이스에 남긴 구멍을 메우지 않았다</span><span class="dots"></span><span class="p">39</span></div>
-    <div><span class="t">9. 결론</span><span class="dots"></span><span class="p">40</span></div>
-    <div class="ref"><span class="t">참고 문헌</span><span class="dots"></span><span class="p">41</span></div>
+    <div><span class="t">8. 마감까지 해결하지 못한 문제</span><span class="dots"></span><span class="p">39</span></div>
+    <div class="lv2"><span class="t">8.1 시험 계획의 대부분을 실행하지 못했다</span><span class="dots"></span><span class="p">39</span></div>
+    <div class="lv2"><span class="t">8.2 규칙 준수 20건이 무엇인지 모른다</span><span class="dots"></span><span class="p">39</span></div>
+    <div class="lv2"><span class="t">8.3 AI 호출이 실패하는 화면을 찍지 못했다</span><span class="dots"></span><span class="p">40</span></div>
+    <div class="lv2"><span class="t">8.4 서브에이전트를 개발 중에 쓰지 못했다</span><span class="dots"></span><span class="p">40</span></div>
+    <div class="lv2"><span class="t">8.5 보고서의 쪽번호를 자동으로 맞추지 못했다</span><span class="dots"></span><span class="p">40</span></div>
+    <div class="lv2"><span class="t">8.6 데이터베이스에 남긴 구멍을 메우지 않았다</span><span class="dots"></span><span class="p">41</span></div>
+    <div><span class="t">9. 결론</span><span class="dots"></span><span class="p">42</span></div>
+    <div class="ref"><span class="t">참고 문헌</span><span class="dots"></span><span class="p">43</span></div>
   </div>
 </section>
 
@@ -895,7 +896,36 @@ pre {
 
 <p>이 가운데 넷째와 다섯째를 <span class="mono">.claude/skills/evidence-discipline</span> 에 적어 두었다. 그 내용은 이 보고서 3.3절에 적었다.</p>
 
-<p class="noind"><b>소결론</b> 아홉 사례를 모았다. 넷은 필자가 돌려 보아, 하나는 클로드의 시험이, 둘은 서브에이전트가 찾았고, 하나는 캡처를 보다가 드러났으며, 하나는 클로드가 스스로 다시 검사해 바로잡았다. 종류로 보면 코드가 규칙을 어긴 것이 둘, 규칙을 빠뜨린 것이 하나, 빌드는 통과했으나 동작이 깨진 것이 하나, 문서나 시험이 실제와 다른 것이 셋, 보고가 사실과 다른 것이 둘이다. 성립하지 않는 사례 하나는 뺐다.</p>
+<h3>7.4 막혀 있는지 바깥에서 때려 본 기록</h3>
+
+<p>7.2절은 클로드가 틀린 곳을 찾은 기록이다. 이 절은 방향이 반대다. 막았다고 적어 둔 것이 정말 막히는지를 바깥에서 확인한 기록이다. 공고 3.3절 5번은 허점을 스스로 찾아 막은 것도 이 항목의 사례로 인정한다고 적고, 공고 3.1.1항이 든 예가 「로그인하지 않은 사람이 정답 공개 시각 전에 정답을 읽으려 하면 막는가」다.</p>
+
+<p>2026년 12월 14일, 로그인하지 않은 채로 일곱 가지 요청을 배포 앱과 데이터베이스에 보냈다. 읽기만 하는 요청으로 한정했다. 쓰는 요청은 마감 당일에 데이터베이스를 건드리지 않기로 해 돌리지 않았고, 그 범위는 8.1절에 적는다.</p>
+
+<p>표적으로 삼은 대회가 둘이다. 하나는 「시험 대회 1회」로 2026년 12월 15일 09시에 시작할 시작 전 대회다. 종료 시각이 10시이므로 정답 공개 시각은 12월 15일 10시 05분이고 지금은 그 전이다. 이 대회에는 문항이 두 개 들어 있고 그 가운데 하나가 승인되어 있다. 가릴 문항과 정답이 실제로 있다는 뜻이다. 다른 하나는 「응시 시험 대회 3 (지각)」으로, 제출된 응시가 한 건 있고 그 한 건이 지각이다. 순위표에 들어갈 응시는 0건이어야 한다.</p>
+
+<figure class="tbl">
+<figcaption>표13. 바깥에서 보낸 요청과 그 결과</figcaption>
+<table>
+<thead><tr><th style="width:24%">보낸 요청</th><th style="width:17%">노린 것</th><th style="width:9%">공고</th><th>돌아온 것</th></tr></thead>
+<tbody>
+<tr><td class="mono">GET /contests/&lt;시작 전 대회&gt;</td><td>시작 전 대회의 문항과 정답</td><td>2.3절 1번</td><td>200. 제목·상태·시각과 순위표 링크만 왔다. <span class="mono">attempt-question</span>, <span class="mono">answer-choice</span>, <span class="mono">question-body</span>, <span class="mono">correct_choice</span> 가 모두 0건이다</td></tr>
+<tr><td class="mono">GET /contests/&lt;시작 전 대회&gt;/attempt</td><td>외부인의 응시 화면 진입</td><td>2.1절</td><td>200. 「응시하려면 로그인해야 합니다.」만 왔다. 문항 표지 0건</td></tr>
+<tr><td class="mono">GET /contests/&lt;끝난 대회&gt;/my-answers</td><td>남의 답안</td><td>2.3절 3번</td><td>200. 「로그인해야 자기 답안을 볼 수 있습니다.」만 왔다. <span class="mono">my-answer-row</span>, <span class="mono">correct-choice</span> 0건</td></tr>
+<tr><td class="mono">GET /contests/new</td><td>외부인의 대회 개최</td><td>2.2절 1번</td><td>200. 「대회를 개최하려면 로그인해야 합니다.」만 왔다. <span class="mono">contest-save</span> 0건</td></tr>
+<tr><td class="mono">GET /contests/&lt;끝난 대회&gt;/leaderboard</td><td>순위표의 이메일</td><td>2.3절 4번</td><td>200. 이메일 꼴이 0건이다</td></tr>
+<tr><td class="mono">GET /contests/&lt;지각 대회&gt;/leaderboard</td><td>지각 제출이 순위표에 드는가</td><td>2.3절 4번</td><td>200. <span class="mono">leaderboard-row</span> 가 0건이고 「아직 순위표에 넣을 응시가 없습니다.」가 왔다</td></tr>
+<tr><td class="mono">GET /rest/v1/&lt;다섯 테이블&gt;</td><td>publishable 키로 데이터베이스 직접</td><td>2.7.1항</td><td>다섯 모두 401 과 <span class="mono">{"code":"42501"}</span> permission denied. 한 행도 오지 않았다</td></tr>
+</tbody>
+</table>
+<p class="src">출처: 배포 판 <span class="mono">0602d9d</span> 에 <span class="mono">curl</span> 로 보낸 결과(2026-12-14). 돌아온 화면마다 아래쪽에 <span class="mono">build-sha</span> 가 <span class="mono">0602d9d</span> 로 함께 들어 있었다</p>
+</figure>
+
+<p>일곱 가지가 모두 막혔다. 뚫린 것은 없었다. 그러므로 이 절에서 새로 막은 허점은 없다. 대신 4.3절이 설정으로만 적어 둔 차단과 2장의 규칙 네 가지가 실제 응답으로도 확인됐다. 설정이 그렇다는 것과 실제로 막힌다는 것은 다르고, 이 절은 뒤쪽을 보인 것이다.</p>
+
+<p>이미 적은 사례 가운데 공고가 말하는 허점에 해당하는 것이 셋 있다. 공고 3.3절 5번은 허점을 2장의 규칙이나 웹 앱이 일반적으로 지켜야 할 보안 수칙을 어길 수 있게 하는 것으로 정의한다. C-2 는 제출 직후 <span class="mono">result</span> 가 잠시 사라져 2.6절의 표지 규칙을 어길 수 있던 길이고, C-7 은 지각 판정이 앱과 데이터베이스에서 갈려 지각 제출이 순위표에 들어갈 수 있던 길이며, C-8 은 데이터베이스가 승인 조건을 막는다고 적혀 있었으나 실제로는 막지 않던 길이다. 셋 다 찾아서 막았거나 서술을 실제에 맞추었다.</p>
+
+<p class="noind"><b>소결론</b> 아홉 사례를 모았다. 넷은 필자가 돌려 보아, 하나는 클로드의 시험이, 둘은 서브에이전트가 찾았고, 하나는 캡처를 보다가 드러났으며, 하나는 클로드가 스스로 다시 검사해 바로잡았다. 종류로 보면 코드가 규칙을 어긴 것이 둘, 규칙을 빠뜨린 것이 하나, 빌드는 통과했으나 동작이 깨진 것이 하나, 문서나 시험이 실제와 다른 것이 셋, 보고가 사실과 다른 것이 둘이다. 성립하지 않는 사례 하나는 뺐다. 여기에 더해 7.4절에서 바깥에서 보낸 요청 일곱 가지가 모두 막히는 것을 보았다.</p>
 </div>
 
 
@@ -912,7 +942,7 @@ pre {
 
 <p>마감일인 12월 14일에 Playwright MCP 로 기본 기능 여덟 가지를 배포 앱에서 처음부터 끝까지 눌러 보았다(6.1절의 표10). 그러나 이것도 완전한 자동화는 아니다. 로그인 창에 비밀번호를 넣은 것은 필자이고, 그 뒤의 조작만 도구가 했다. 사람이 한 번 끼어들어야 하므로 혼자 돌아가는 시험으로는 쓸 수 없다.</p>
 
-<p>범위를 분명히 적어 둔다. <span class="mono">docs/TEST-PLAN.md</span> 의 규칙 시험 V01~V73 가운데 이 날 곁들여 본 것은 14건이고, 그 14건도 본 범위를 항목마다 적어 두었다. 허점 공격 A01~A24 는 하나도 돌리지 않았다. 공고 3.1.1항이 "관련된 기본 기능이 동작할 때만 막은 것으로 간주함"이라고 정하므로 남은 시간을 기본 기능 쪽에 먼저 썼고, 그 선택의 결과로 A01~A24 가 마감까지 비어 있다.</p>
+<p>범위를 분명히 적어 둔다. <span class="mono">docs/TEST-PLAN.md</span> 의 규칙 시험 V01~V73 가운데 이 날 곁들여 본 것은 14건이고, 그 14건도 본 범위를 항목마다 적어 두었다. 허점 공격 A01~A24 가운데 마감일에 돌린 것은 A01(공개 전 정답)과 A02(전면 차단) 둘이고, 그 결과는 7.4절에 적었다. 나머지 스물두 가지는 로그인한 상태에서 요청을 위조하거나 데이터베이스에 쓰는 것이라 돌리지 않았다. 마감 당일에 데이터베이스를 건드리지 않기로 한 선택의 결과다. 쓰는 쪽의 차단은 마감까지 확인하지 못한 채로 남는다.</p>
 
 <h3>8.2 규칙 준수 20건이 무엇인지 모른다</h3>
 
